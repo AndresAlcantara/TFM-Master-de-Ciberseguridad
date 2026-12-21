@@ -1,0 +1,261 @@
+{
+  "ssh_mlkem_ecdsa_gcm_heredado": {
+    "servidor": {
+      "kex": [
+        "mlkem768x25519-sha256"
+      ],
+      "clave_host": [
+        "ecdsa-sha2-nistp256"
+      ],
+      "cifrado": [
+        "aes256-gcm@openssh.com"
+      ],
+      "mac": [
+        "hmac-sha2-256"
+      ]
+    },
+    "banner": "SSH-2.0-ServidorPrueba_1.0",
+    "gex_bits": null,
+    "esperado": {
+      "MEDIA": "CONFORME CON AVISO",
+      "ALTA": "CONFORME CON AVISO"
+    }
+  },
+  "ssh_openssh_por_defecto_no_conforme": {
+    "servidor": {
+      "kex": [
+        "mlkem768x25519-sha256",
+        "sntrup761x25519-sha512",
+        "curve25519-sha256",
+        "ecdh-sha2-nistp256",
+        "ecdh-sha2-nistp384",
+        "ecdh-sha2-nistp521",
+        "diffie-hellman-group-exchange-sha256",
+        "diffie-hellman-group16-sha512",
+        "diffie-hellman-group18-sha512",
+        "diffie-hellman-group14-sha256",
+        "ext-info-s",
+        "kex-strict-s-v00@openssh.com"
+      ],
+      "clave_host": [
+        "ssh-ed25519",
+        "ecdsa-sha2-nistp256",
+        "rsa-sha2-512",
+        "rsa-sha2-256"
+      ],
+      "cifrado": [
+        "chacha20-poly1305@openssh.com",
+        "aes128-gcm@openssh.com",
+        "aes256-gcm@openssh.com",
+        "aes128-ctr",
+        "aes192-ctr",
+        "aes256-ctr"
+      ],
+      "mac": [
+        "umac-64-etm@openssh.com",
+        "umac-128-etm@openssh.com",
+        "hmac-sha2-256-etm@openssh.com",
+        "hmac-sha2-512-etm@openssh.com",
+        "hmac-sha1-etm@openssh.com",
+        "umac-64@openssh.com",
+        "umac-128@openssh.com",
+        "hmac-sha2-256",
+        "hmac-sha2-512",
+        "hmac-sha1"
+      ]
+    },
+    "banner": "SSH-2.0-ServidorPrueba_1.0",
+    "gex_bits": null,
+    "esperado": {
+      "MEDIA": "NO CONFORME",
+      "ALTA": "NO CONFORME"
+    }
+  },
+  "ssh_ecdh_ctr_sha2_heredado": {
+    "servidor": {
+      "kex": [
+        "ecdh-sha2-nistp384"
+      ],
+      "clave_host": [
+        "ecdsa-sha2-nistp384"
+      ],
+      "cifrado": [
+        "aes256-ctr"
+      ],
+      "mac": [
+        "hmac-sha2-512"
+      ]
+    },
+    "banner": "SSH-2.0-ServidorPrueba_1.0",
+    "gex_bits": null,
+    "esperado": {
+      "MEDIA": "CONFORME CON AVISO",
+      "ALTA": "CONFORME CON AVISO"
+    }
+  },
+  "ssh_ctr_con_sha1_no_conforme": {
+    "servidor": {
+      "kex": [
+        "ecdh-sha2-nistp256"
+      ],
+      "clave_host": [
+        "ecdsa-sha2-nistp256"
+      ],
+      "cifrado": [
+        "aes128-ctr"
+      ],
+      "mac": [
+        "hmac-sha1"
+      ]
+    },
+    "banner": "SSH-2.0-ServidorPrueba_1.0",
+    "gex_bits": null,
+    "esperado": {
+      "MEDIA": "NO CONFORME",
+      "ALTA": "NO CONFORME"
+    }
+  },
+  "ssh_gex_2048_no_conforme": {
+    "servidor": {
+      "kex": [
+        "diffie-hellman-group-exchange-sha256"
+      ],
+      "clave_host": [
+        "ecdsa-sha2-nistp256"
+      ],
+      "cifrado": [
+        "aes256-gcm@openssh.com"
+      ],
+      "mac": [
+        "umac-64-etm@openssh.com",
+        "umac-128-etm@openssh.com",
+        "hmac-sha2-256-etm@openssh.com",
+        "hmac-sha2-512-etm@openssh.com",
+        "hmac-sha1-etm@openssh.com",
+        "umac-64@openssh.com",
+        "umac-128@openssh.com",
+        "hmac-sha2-256",
+        "hmac-sha2-512",
+        "hmac-sha1"
+      ]
+    },
+    "banner": "SSH-2.0-ServidorPrueba_1.0",
+    "gex_bits": 2048,
+    "esperado": {
+      "MEDIA": "NO CONFORME",
+      "ALTA": "NO CONFORME"
+    }
+  },
+  "ssh_gex_3072_heredado": {
+    "servidor": {
+      "kex": [
+        "diffie-hellman-group-exchange-sha256"
+      ],
+      "clave_host": [
+        "ecdsa-sha2-nistp256"
+      ],
+      "cifrado": [
+        "aes256-gcm@openssh.com"
+      ],
+      "mac": [
+        "umac-64-etm@openssh.com",
+        "umac-128-etm@openssh.com",
+        "hmac-sha2-256-etm@openssh.com",
+        "hmac-sha2-512-etm@openssh.com",
+        "hmac-sha1-etm@openssh.com",
+        "umac-64@openssh.com",
+        "umac-128@openssh.com",
+        "hmac-sha2-256",
+        "hmac-sha2-512",
+        "hmac-sha1"
+      ]
+    },
+    "banner": "SSH-2.0-ServidorPrueba_1.0",
+    "gex_bits": 3072,
+    "esperado": {
+      "MEDIA": "CONFORME CON AVISO",
+      "ALTA": "CONFORME CON AVISO"
+    }
+  },
+  "ssh_version_1_99_no_conforme": {
+    "servidor": {
+      "kex": [
+        "mlkem768x25519-sha256"
+      ],
+      "clave_host": [
+        "ecdsa-sha2-nistp256"
+      ],
+      "cifrado": [
+        "aes256-gcm@openssh.com"
+      ],
+      "mac": [
+        "umac-64-etm@openssh.com",
+        "umac-128-etm@openssh.com",
+        "hmac-sha2-256-etm@openssh.com",
+        "hmac-sha2-512-etm@openssh.com",
+        "hmac-sha1-etm@openssh.com",
+        "umac-64@openssh.com",
+        "umac-128@openssh.com",
+        "hmac-sha2-256",
+        "hmac-sha2-512",
+        "hmac-sha1"
+      ]
+    },
+    "banner": "SSH-1.99-ServidorPrueba_1.0",
+    "gex_bits": null,
+    "esperado": {
+      "MEDIA": "NO CONFORME",
+      "ALTA": "NO CONFORME"
+    }
+  },
+  "ssh_sin_kexinit": {
+    "servidor": {
+      "kex": [
+        "mlkem768x25519-sha256",
+        "sntrup761x25519-sha512",
+        "curve25519-sha256",
+        "ecdh-sha2-nistp256",
+        "ecdh-sha2-nistp384",
+        "ecdh-sha2-nistp521",
+        "diffie-hellman-group-exchange-sha256",
+        "diffie-hellman-group16-sha512",
+        "diffie-hellman-group18-sha512",
+        "diffie-hellman-group14-sha256",
+        "ext-info-s",
+        "kex-strict-s-v00@openssh.com"
+      ],
+      "clave_host": [
+        "ssh-ed25519",
+        "ecdsa-sha2-nistp256",
+        "rsa-sha2-512",
+        "rsa-sha2-256"
+      ],
+      "cifrado": [
+        "chacha20-poly1305@openssh.com",
+        "aes128-gcm@openssh.com",
+        "aes256-gcm@openssh.com",
+        "aes128-ctr",
+        "aes192-ctr",
+        "aes256-ctr"
+      ],
+      "mac": [
+        "umac-64-etm@openssh.com",
+        "umac-128-etm@openssh.com",
+        "hmac-sha2-256-etm@openssh.com",
+        "hmac-sha2-512-etm@openssh.com",
+        "hmac-sha1-etm@openssh.com",
+        "umac-64@openssh.com",
+        "umac-128@openssh.com",
+        "hmac-sha2-256",
+        "hmac-sha2-512",
+        "hmac-sha1"
+      ]
+    },
+    "banner": "SSH-2.0-ServidorPrueba_1.0",
+    "gex_bits": null,
+    "esperado": {
+      "MEDIA": "INDETERMINADO",
+      "ALTA": "INDETERMINADO"
+    }
+  }
+}

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Perfil PROVISIONAL de SSH según la CCN-STIC-807 (edición de noviembre de 2026),
+  apartado 4.2 (Tablas 4-7 a 4-11) y apartado 6.
+
+  Identificadores: nombres de algoritmo tal como viajan en el SSH_MSG_KEXINIT
+  (registro de IANA "Secure Shell (SSH) Protocol Parameters" y extensiones
+  "@openssh.com"). Lo que no figura aquí se trata como no autorizado.
+
+  Interpretaciones pendientes de confirmar (marcadas con "INTERPRETACIÓN"):
+  - La guía nombra AEAD_AES_128_GCM / AEAD_AES_256_GCM (RFC 5647). OpenSSH
+    implementa el mismo esquema con los nombres aes128-gcm@openssh.com y
+    aes256-gcm@openssh.com.
+  - Las variantes "-etm@openssh.com" usan la misma construcción HMAC-SHA2
+    (Encrypt-then-MAC), así que se tratan igual que hmac-sha2-256/512.
+-->
+<perfil xmlns="urn:tfm:ccn-stic-807:perfil:0.1"
+        protocolo="ssh" version-perfil="0.1"
+        guia="CCN-STIC-807" edicion-guia="2026-11">
+
+  <descripcion>Configuración segura de SSH (apartados 4.2 y 6 de la CCN-STIC-807).</descripcion>
+
+  <regla-alta fecha-limite-heredados="2027-12-31" referencia="CCN-STIC-807 ap. 6"/>
+
+  <parametro id="version" nombre="Versión del protocolo" referencia="Tabla 4-7">
+    <mecanismo valor="2.0" nombre="SSHv2" categoria="R"/>
+    <!-- 1.99 anuncia que el servidor también acepta SSHv1 -->
+    <mecanismo valor="1.99" nombre="SSHv2 con compatibilidad SSHv1" categoria="NA"/>
+    <mecanismo valor="1.5" nombre="SSHv1" categoria="NA"/>
+  </parametro>
+
+  <parametro id="kex" nombre="Intercambio de claves" referencia="Tabla 4-8">
+    <mecanismo valor="mlkem768x25519-sha256" nombre="mlkem768x25519-sha256" categoria="R"/>
+    <mecanismo valor="mlkem768nistp256-sha256" nombre="mlkem768nistp256-sha256" categoria="R"/>
+    <mecanismo valor="mlkem1024nistp384-sha384" nombre="mlkem1024nistp384-sha384" categoria="R"/>
+    <mecanismo valor="diffie-hellman-group-exchange-sha256" nombre="diffie-hellman-group-exchange-sha256"
+               categoria="L" modulo-minimo="3072"/>
+    <mecanismo valor="diffie-hellman-group15-sha512" nombre="diffie-hellman-group15-sha512" categoria="L"/>
+    <mecanismo valor="diffie-hellman-group16-sha512" nombre="diffie-hellman-group16-sha512" categoria="L"/>
+    <mecanismo valor="diffie-hellman-group17-sha512" nombre="diffie-hellman-group17-sha512" categoria="L"/>
+    <mecanismo valor="diffie-hellman-group18-sha512" nombre="diffie-hellman-group18-sha512" categoria="L"/>
+    <mecanismo valor="ecdh-sha2-nistp256" nombre="ecdh-sha2-nistp256" categoria="L"/>
+    <mecanismo valor="ecdh-sha2-nistp384" nombre="ecdh-sha2-nistp384" categoria="L"/>
+    <mecanismo valor="ecdh-sha2-nistp521" nombre="ecdh-sha2-nistp521" categoria="L"/>
+    <!-- No figuran en la Tabla 4-8 -->
+    <mecanismo valor="curve25519-sha256" nombre="curve25519-sha256" categoria="NA"/>
+    <mecanismo valor="curve25519-sha256@libssh.org" nombre="curve25519-sha256@libssh.org" categoria="NA"/>
+    <mecanismo valor="sntrup761x25519-sha512" nombre="sntrup761x25519-sha512" categoria="NA"/>
+    <mecanismo valor="sntrup761x25519-sha512@openssh.com" nombre="sntrup761x25519-sha512@openssh.com" categoria="NA"/>
+    <mecanismo valor="diffie-hellman-group14-sha256" nombre="diffie-hellman-group14-sha256" categoria="NA"/>
+    <mecanismo valor="diffie-hellman-group14-sha1" nombre="diffie-hellman-group14-sha1" categoria="NA"/>
+    <mecanismo valor="diffie-hellman-group1-sha1" nombre="diffie-hellman-group1-sha1" categoria="NA"/>
+  </parametro>
+
+  <parametro id="clave_host" nombre="Algoritmo de clave de host" referencia="Tabla 4-10">
+    <mecanismo valor="ecdsa-sha2-nistp256" nombre="ecdsa-sha2-nistp256" categoria="L"/>
+    <mecanismo valor="ecdsa-sha2-nistp384" nombre="ecdsa-sha2-nistp384" categoria="L"/>
+    <mecanismo valor="ecdsa-sha2-nistp521" nombre="ecdsa-sha2-nistp521" categoria="L"/>
+    <mecanismo valor="x509v3-ecdsa-sha2-nistp256" nombre="x509v3-ecdsa-sha2-nistp256" categoria="L"/>
+    <mecanismo valor="x509v3-ecdsa-sha2-nistp384" nombre="x509v3-ecdsa-sha2-nistp384" categoria="L"/>
+    <mecanismo valor="x509v3-ecdsa-sha2-nistp521" nombre="x509v3-ecdsa-sha2-nistp521" categoria="L"/>
+    <!-- La Tabla 4-10 solo autoriza ECDSA -->
+    <mecanismo valor="ssh-ed25519" nombre="ssh-ed25519" categoria="NA"/>
+    <mecanismo valor="rsa-sha2-512" nombre="rsa-sha2-512" categoria="NA"/>
+    <mecanismo valor="rsa-sha2-256" nombre="rsa-sha2-256" categoria="NA"/>
+    <mecanismo valor="ssh-rsa" nombre="ssh-rsa" categoria="NA"/>
+    <mecanismo valor="ssh-dss" nombre="ssh-dss" categoria="NA"/>
+  </parametro>
+
+  <parametro id="cifrado" nombre="Algoritmo de cifrado" referencia="Tabla 4-9">
+    <!-- Nota R1 de la Tabla 4-9: con AES-CTR, el MAC tiene que ser de categoría R -->
+    <mecanismo valor="aes128-ctr" nombre="aes128-ctr" categoria="R" requiere-categoria="mac:R"/>
+    <mecanismo valor="aes192-ctr" nombre="aes192-ctr" categoria="R" requiere-categoria="mac:R"/>
+    <mecanismo valor="aes256-ctr" nombre="aes256-ctr" categoria="R" requiere-categoria="mac:R"/>
+    <mecanismo valor="AEAD_AES_128_GCM" nombre="AEAD_AES_128_GCM" categoria="R"/>
+    <mecanismo valor="AEAD_AES_256_GCM" nombre="AEAD_AES_256_GCM" categoria="R"/>
+    <!-- INTERPRETACIÓN: nombres de OpenSSH para AEAD_AES_*_GCM -->
+    <mecanismo valor="aes128-gcm@openssh.com" nombre="aes128-gcm@openssh.com (AEAD_AES_128_GCM)" categoria="R"/>
+    <mecanismo valor="aes256-gcm@openssh.com" nombre="aes256-gcm@openssh.com (AEAD_AES_256_GCM)" categoria="R"/>
+    <!-- No figuran en la Tabla 4-9 -->
+    <mecanismo valor="chacha20-poly1305@openssh.com" nombre="chacha20-poly1305@openssh.com" categoria="NA"/>
+    <mecanismo valor="aes128-cbc" nombre="aes128-cbc" categoria="NA"/>
+    <mecanismo valor="aes256-cbc" nombre="aes256-cbc" categoria="NA"/>
+    <mecanismo valor="3des-cbc" nombre="3des-cbc" categoria="NA"/>
+  </parametro>
+
+  <parametro id="mac" nombre="Algoritmo MAC" referencia="Tabla 4-11">
+    <mecanismo valor="hmac-sha2-256" nombre="hmac-sha2-256" categoria="R"/>
+    <mecanismo valor="hmac-sha2-512" nombre="hmac-sha2-512" categoria="R"/>
+    <!-- INTERPRETACIÓN: misma construcción en modo Encrypt-then-MAC -->
+    <mecanismo valor="hmac-sha2-256-etm@openssh.com" nombre="hmac-sha2-256-etm@openssh.com" categoria="R"/>
+    <mecanismo valor="hmac-sha2-512-etm@openssh.com" nombre="hmac-sha2-512-etm@openssh.com" categoria="R"/>
+    <mecanismo valor="hmac-sha1" nombre="hmac-sha1" categoria="L"/>
+    <mecanismo valor="hmac-sha1-etm@openssh.com" nombre="hmac-sha1-etm@openssh.com" categoria="L"/>
+    <mecanismo valor="AEAD_AES_128_GCM" nombre="AEAD_AES_128_GCM" categoria="R"/>
+    <mecanismo valor="AEAD_AES_256_GCM" nombre="AEAD_AES_256_GCM" categoria="R"/>
+    <!-- No figuran en la Tabla 4-11 -->
+    <mecanismo valor="hmac-md5" nombre="hmac-md5" categoria="NA"/>
+    <mecanismo valor="umac-64@openssh.com" nombre="umac-64@openssh.com" categoria="NA"/>
+    <mecanismo valor="umac-128@openssh.com" nombre="umac-128@openssh.com" categoria="NA"/>
+    <mecanismo valor="umac-64-etm@openssh.com" nombre="umac-64-etm@openssh.com" categoria="NA"/>
+    <mecanismo valor="umac-128-etm@openssh.com" nombre="umac-128-etm@openssh.com" categoria="NA"/>
+  </parametro>
+</perfil>

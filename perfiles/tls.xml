@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Perfil PROVISIONAL de TLS según la CCN-STIC-807 (edición de noviembre de 2026).
+  Sirve para desarrollar la aplicación mientras se cierra el XSD definitivo.
+
+  Identificadores: códigos del registro de IANA "TLS Parameters".
+  Categorías: R (recomendado), L (heredado), NA (no autorizado explícito).
+  Cualquier valor que no aparezca en el perfil se trata como no autorizado.
+
+  admite-alta="false": mecanismo L que NO se acepta en sistemas de categoría
+  ALTA ni siquiera durante la autorización temporal del apartado 6.
+-->
+<perfil xmlns="urn:tfm:ccn-stic-807:perfil:0.1"
+        protocolo="tls" version-perfil="0.1"
+        guia="CCN-STIC-807" edicion-guia="2026-11">
+
+  <descripcion>Configuración segura de TLS (apartados 4.1 y 6 de la CCN-STIC-807).</descripcion>
+
+  <!-- Apartado 6: autorización temporal de mecanismos L en categoría ALTA -->
+  <regla-alta fecha-limite-heredados="2027-12-31" referencia="CCN-STIC-807 ap. 6"/>
+
+  <parametro id="version" nombre="Versión del protocolo" referencia="Tabla 4-1">
+    <mecanismo valor="0x0304" nombre="TLS 1.3" categoria="R"/>
+    <mecanismo valor="0x0303" nombre="TLS 1.2" categoria="L"/>
+    <mecanismo valor="0x0302" nombre="TLS 1.1" categoria="NA"/>
+    <mecanismo valor="0x0301" nombre="TLS 1.0" categoria="NA"/>
+    <mecanismo valor="0x0300" nombre="SSL 3.0" categoria="NA"/>
+  </parametro>
+
+  <!-- ===================== TLS 1.2 ===================== -->
+  <ambito si="version" igual="0x0303">
+
+    <parametro id="suite" nombre="Cipher suite" referencia="Tablas 4-2 y 6-1">
+      <!-- ECDHE_ECDSA: únicas admitidas en ALTA (Tabla 6-1) -->
+      <mecanismo valor="0xC02B" nombre="TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256" categoria="L"/>
+      <mecanismo valor="0xC02C" nombre="TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384" categoria="L"/>
+      <mecanismo valor="0xC0AD" nombre="TLS_ECDHE_ECDSA_WITH_AES_256_CCM" categoria="L"/>
+      <mecanismo valor="0xC0AC" nombre="TLS_ECDHE_ECDSA_WITH_AES_128_CCM" categoria="L"/>
+      <mecanismo valor="0xCCA9" nombre="TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256" categoria="L"/>
+      <!-- ECDHE_RSA -->
+      <mecanismo valor="0xC030" nombre="TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384" categoria="L" admite-alta="false"/>
+      <mecanismo valor="0xC02F" nombre="TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256" categoria="L" admite-alta="false"/>
+      <mecanismo valor="0xCCA8" nombre="TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256" categoria="L" admite-alta="false"/>
+      <!-- DHE_RSA -->
+      <mecanismo valor="0x009F" nombre="TLS_DHE_RSA_WITH_AES_256_GCM_SHA384" categoria="L" admite-alta="false"/>
+      <mecanismo valor="0x009E" nombre="TLS_DHE_RSA_WITH_AES_128_GCM_SHA256" categoria="L" admite-alta="false"/>
+      <mecanismo valor="0xC09F" nombre="TLS_DHE_RSA_WITH_AES_256_CCM" categoria="L" admite-alta="false"/>
+      <mecanismo valor="0xC09E" nombre="TLS_DHE_RSA_WITH_AES_128_CCM" categoria="L" admite-alta="false"/>
+      <mecanismo valor="0xCCAA" nombre="TLS_DHE_RSA_WITH_CHACHA20_POLY1305_SHA256" categoria="L" admite-alta="false"/>
+      <!-- RSA (sin PFS). La guía tiene una nota "2" sobre estas suites: pendiente de revisar. -->
+      <mecanismo valor="0x009D" nombre="TLS_RSA_WITH_AES_256_GCM_SHA384" categoria="L" admite-alta="false"/>
+      <mecanismo valor="0x009C" nombre="TLS_RSA_WITH_AES_128_GCM_SHA256" categoria="L" admite-alta="false"/>
+      <mecanismo valor="0xC09D" nombre="TLS_RSA_WITH_AES_256_CCM" categoria="L" admite-alta="false"/>
+      <mecanismo valor="0xC09C" nombre="TLS_RSA_WITH_AES_128_CCM" categoria="L" admite-alta="false"/>
+      <!-- DHE_DSS. La de CBC exige la extensión encrypt_then_mac (0x0016) -->
+      <mecanismo valor="0x006A" nombre="TLS_DHE_DSS_WITH_AES_256_CBC_SHA256" categoria="L" admite-alta="false" requiere-extension="0x0016"/>
+      <mecanismo valor="0x00A3" nombre="TLS_DHE_DSS_WITH_AES_256_GCM_SHA384" categoria="L" admite-alta="false"/>
+    </parametro>
+
+    <parametro id="grupo" nombre="Grupo DH / curva elíptica" referencia="Tabla 4-3">
+      <mecanismo valor="0x0101" nombre="ffdhe3072" categoria="L"/>
+      <mecanismo valor="0x0102" nombre="ffdhe4096" categoria="L"/>
+      <mecanismo valor="0x0017" nombre="secp256r1" categoria="L"/>
+      <mecanismo valor="0x0018" nombre="secp384r1" categoria="L"/>
+      <mecanismo valor="0x0019" nombre="secp521r1" categoria="L"/>
+      <mecanismo valor="0x001A" nombre="brainpoolP256r1" categoria="L"/>
+      <mecanismo valor="0x001B" nombre="brainpoolP384r1" categoria="L"/>
+      <mecanismo valor="0x001C" nombre="brainpoolP512r1" categoria="L"/>
+    </parametro>
+
+    <!-- Tabla 4-4: DSA/ECDSA/RSA con SHA-256/384/512.
+         Se incluye RSA-PSS como "RSA": interpretación pendiente de confirmar. -->
+    <parametro id="firma" nombre="Algoritmo de firma (ServerKeyExchange)" referencia="Tabla 4-4">
+      <mecanismo valor="0x0401" nombre="rsa_pkcs1_sha256" categoria="L"/>
+      <mecanismo valor="0x0501" nombre="rsa_pkcs1_sha384" categoria="L"/>
+      <mecanismo valor="0x0601" nombre="rsa_pkcs1_sha512" categoria="L"/>
+      <mecanismo valor="0x0804" nombre="rsa_pss_rsae_sha256" categoria="L"/>
+      <mecanismo valor="0x0805" nombre="rsa_pss_rsae_sha384" categoria="L"/>
+      <mecanismo valor="0x0806" nombre="rsa_pss_rsae_sha512" categoria="L"/>
+      <mecanismo valor="0x0403" nombre="ecdsa_secp256r1_sha256" categoria="L"/>
+      <mecanismo valor="0x0503" nombre="ecdsa_secp384r1_sha384" categoria="L"/>
+      <mecanismo valor="0x0603" nombre="ecdsa_secp521r1_sha512" categoria="L"/>
+      <mecanismo valor="0x0402" nombre="dsa_sha256" categoria="L"/>
+      <mecanismo valor="0x0502" nombre="dsa_sha384" categoria="L"/>
+      <mecanismo valor="0x0602" nombre="dsa_sha512" categoria="L"/>
+    </parametro>
+  </ambito>
+
+  <!-- ===================== TLS 1.3 ===================== -->
+  <ambito si="version" igual="0x0304">
+
+    <parametro id="suite" nombre="Cipher suite" referencia="Tabla 4-5">
+      <mecanismo valor="0x1301" nombre="TLS_AES_128_GCM_SHA256" categoria="R"/>
+      <mecanismo valor="0x1302" nombre="TLS_AES_256_GCM_SHA384" categoria="R"/>
+      <mecanismo valor="0x1303" nombre="TLS_CHACHA20_POLY1305_SHA256" categoria="R"/>
+      <mecanismo valor="0x1304" nombre="TLS_AES_128_CCM_SHA256" categoria="R"/>
+      <mecanismo valor="0x1305" nombre="TLS_AES_128_CCM_8_SHA256" categoria="NA"/>
+    </parametro>
+
+    <parametro id="grupo" nombre="Grupo de acuerdo de clave" referencia="Tabla 4-6">
+      <mecanismo valor="0x0101" nombre="ffdhe3072" categoria="L"/>
+      <mecanismo valor="0x0102" nombre="ffdhe4096" categoria="L"/>
+      <mecanismo valor="0x0017" nombre="secp256r1" categoria="L"/>
+      <mecanismo valor="0x0018" nombre="secp384r1" categoria="L"/>
+      <mecanismo valor="0x0019" nombre="secp521r1" categoria="L"/>
+      <mecanismo valor="0x001D" nombre="x25519" categoria="L"/>
+      <mecanismo valor="0x001E" nombre="x448" categoria="L"/>
+      <mecanismo valor="0x001F" nombre="brainpoolP256r1tls13" categoria="L"/>
+      <mecanismo valor="0x0020" nombre="brainpoolP384r1tls13" categoria="L"/>
+      <mecanismo valor="0x0021" nombre="brainpoolP512r1tls13" categoria="L"/>
+      <mecanismo valor="0x11EB" nombre="SecP256r1MLKEM768" categoria="R"/>
+      <mecanismo valor="0x11EC" nombre="X25519MLKEM768" categoria="R"/>
+      <mecanismo valor="0x11ED" nombre="SecP384r1MLKEM1024" categoria="R"/>
+    </parametro>
+  </ambito>
+</perfil>

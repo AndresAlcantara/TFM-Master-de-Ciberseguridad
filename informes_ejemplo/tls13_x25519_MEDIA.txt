@@ -1,0 +1,32 @@
+==============================================================================
+INFORME DE AUDITORÍA DE TRÁFICO DE RED - CCN-STIC-807
+==============================================================================
+Fecha de realización : 21/12/2026 18:17:38 +0100
+Captura              : tls13_x25519_heredado.pcap
+SHA-256 de la captura: ad0a01765d4ad9cdc0d77c6562847a9f7ed21aaeac5a2052eb320653d9c96aa5
+Protocolo analizado  : TLS
+Perfil               : tls.xml (v0.1, CCN-STIC-807 ed. 2026-11)
+Categoría ENS        : MEDIA
+Fecha de evaluación  : 21/12/2026
+
+------------------------------------------------------------------------------
+RESUMEN
+------------------------------------------------------------------------------
+Conexiones analizadas: 1
+  CONFORME            : 0
+  CONFORME CON AVISO  : 1
+  INDETERMINADO       : 0
+  NO CONFORME         : 0
+RESULTADO GLOBAL     : CONFORME CON AVISO
+
+------------------------------------------------------------------------------
+Conexión 0: 10.0.0.1:50000 -> 10.0.0.2:443  [SNI: servidor.test]
+Resultado: CONFORME CON AVISO
+  [OK]    Versión del protocolo: TLS 1.3 (0x0304)
+  [OK]    Cipher suite: TLS_AES_256_GCM_SHA384 (0x1302)
+  [AVISO] Grupo de acuerdo de clave: x25519 (0x001D)
+          Motivo  : mecanismo heredado (L): autorizado, pero no apto para una configuración QR
+  Información: el cliente ofrece mecanismos no autorizados (no negociados):
+    - firma: 0x0905, 0x0906, 0x0904, 0x0807, 0x0808, 0x081A, 0x081B, 0x081C, 0x0809, 0x080A, 0x080B
+==============================================================================
+Fin del informe

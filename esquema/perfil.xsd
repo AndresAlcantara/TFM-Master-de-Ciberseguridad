@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Esquema PROVISIONAL (v0.1) de los perfiles de cumplimiento.
+  Pendiente de sustituir por el XSD definitivo (tarea de Miguel Ángel).
+  La aplicación hace además sus propias comprobaciones al cargar el perfil.
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns="urn:tfm:ccn-stic-807:perfil:0.1"
+           targetNamespace="urn:tfm:ccn-stic-807:perfil:0.1"
+           elementFormDefault="qualified">
+
+  <xs:simpleType name="Categoria">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="R"/>
+      <xs:enumeration value="L"/>
+      <xs:enumeration value="NA"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="Protocolo">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="tls"/>
+      <xs:enumeration value="ssh"/>
+      <xs:enumeration value="ipsec"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="Mecanismo">
+    <xs:attribute name="valor" type="xs:string" use="required"/>
+    <xs:attribute name="nombre" type="xs:string" use="required"/>
+    <xs:attribute name="categoria" type="Categoria" use="required"/>
+    <xs:attribute name="admite-alta" type="xs:boolean" default="true"/>
+    <xs:attribute name="requiere-extension" type="xs:string"/>
+    <!-- Tamaño mínimo del módulo DH negociado (p. ej. group-exchange en SSH) -->
+    <xs:attribute name="modulo-minimo" type="xs:positiveInteger"/>
+    <!-- "parametro:categoria": otro parámetro negociado debe tener esa categoría -->
+    <xs:attribute name="requiere-categoria">
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:pattern value="[A-Za-z_][A-Za-z0-9_\-]*:(R|L|NA)"/>
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:attribute>
+  </xs:complexType>
+
+  <xs:complexType name="Parametro">
+    <xs:sequence>
+      <xs:element name="mecanismo" type="Mecanismo" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:NCName" use="required"/>
+    <xs:attribute name="nombre" type="xs:string" use="required"/>
+    <xs:attribute name="referencia" type="xs:string"/>
+  </xs:complexType>
+
+  <xs:complexType name="Ambito">
+    <xs:sequence>
+      <xs:element name="parametro" type="Parametro" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="si" type="xs:NCName" use="required"/>
+    <xs:attribute name="igual" type="xs:string" use="required"/>
+  </xs:complexType>
+
+  <xs:element name="perfil">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="descripcion" type="xs:string" minOccurs="0"/>
+        <xs:element name="regla-alta" minOccurs="0">
+          <xs:complexType>
+            <xs:attribute name="fecha-limite-heredados" type="xs:date" use="required"/>
+            <xs:attribute name="referencia" type="xs:string"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:choice maxOccurs="unbounded">
+          <xs:element name="parametro" type="Parametro"/>
+          <xs:element name="ambito" type="Ambito"/>
+        </xs:choice>
+      </xs:sequence>
+      <xs:attribute name="protocolo" type="Protocolo" use="required"/>
+      <xs:attribute name="version-perfil" type="xs:string" use="required"/>
+      <xs:attribute name="guia" type="xs:string" use="required"/>
+      <xs:attribute name="edicion-guia" type="xs:string" use="required"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

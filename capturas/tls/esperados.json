@@ -1,0 +1,119 @@
+{
+  "tls13_mlkem_conforme": {
+    "servidor": [
+      "-tls1_3",
+      "-groups",
+      "X25519MLKEM768",
+      "-ciphersuites",
+      "TLS_AES_256_GCM_SHA384"
+    ],
+    "cliente": [
+      "-tls1_3",
+      "-groups",
+      "X25519MLKEM768"
+    ],
+    "certificado": "ec",
+    "esperado": {
+      "MEDIA": "CONFORME",
+      "ALTA": "CONFORME"
+    }
+  },
+  "tls13_x25519_heredado": {
+    "servidor": [
+      "-tls1_3",
+      "-groups",
+      "X25519"
+    ],
+    "cliente": [
+      "-tls1_3",
+      "-groups",
+      "X25519"
+    ],
+    "certificado": "ec",
+    "esperado": {
+      "MEDIA": "CONFORME CON AVISO",
+      "ALTA": "CONFORME CON AVISO"
+    }
+  },
+  "tls12_ecdhe_ecdsa_heredado": {
+    "servidor": [
+      "-tls1_2",
+      "-cipher",
+      "ECDHE-ECDSA-AES128-GCM-SHA256",
+      "-groups",
+      "P-256"
+    ],
+    "cliente": [
+      "-tls1_2"
+    ],
+    "certificado": "ec",
+    "esperado": {
+      "MEDIA": "CONFORME CON AVISO",
+      "ALTA": "CONFORME CON AVISO"
+    }
+  },
+  "tls12_ecdhe_rsa_no_alta": {
+    "servidor": [
+      "-tls1_2",
+      "-cipher",
+      "ECDHE-RSA-AES256-GCM-SHA384",
+      "-groups",
+      "P-384"
+    ],
+    "cliente": [
+      "-tls1_2"
+    ],
+    "certificado": "rsa",
+    "esperado": {
+      "MEDIA": "CONFORME CON AVISO",
+      "ALTA": "NO CONFORME"
+    }
+  },
+  "tls12_aes_cbc_sha_no_conforme": {
+    "servidor": [
+      "-tls1_2",
+      "-cipher",
+      "AES256-SHA"
+    ],
+    "cliente": [
+      "-tls1_2",
+      "-cipher",
+      "AES256-SHA"
+    ],
+    "certificado": "rsa",
+    "esperado": {
+      "MEDIA": "NO CONFORME",
+      "ALTA": "NO CONFORME"
+    }
+  },
+  "tls10_no_conforme": {
+    "servidor": [
+      "-tls1",
+      "-cipher",
+      "DEFAULT:@SECLEVEL=0"
+    ],
+    "cliente": [
+      "-tls1",
+      "-cipher",
+      "DEFAULT:@SECLEVEL=0"
+    ],
+    "certificado": "rsa",
+    "esperado": {
+      "MEDIA": "NO CONFORME",
+      "ALTA": "NO CONFORME"
+    }
+  },
+  "tls_handshake_fallido": {
+    "servidor": [
+      "-tls1_2"
+    ],
+    "cliente": [
+      "-tls1_3"
+    ],
+    "certificado": "rsa",
+    "esperado": {
+      "MEDIA": "INDETERMINADO",
+      "ALTA": "INDETERMINADO"
+    }
+  }
+}

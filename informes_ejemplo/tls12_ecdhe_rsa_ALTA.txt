@@ -1,0 +1,39 @@
+==============================================================================
+INFORME DE AUDITORÍA DE TRÁFICO DE RED - CCN-STIC-807
+==============================================================================
+Fecha de realización : 21/12/2026 18:17:38 +0100
+Captura              : tls12_ecdhe_rsa_no_alta.pcap
+SHA-256 de la captura: 67285757c686477d7b7807108ca18b01153551dfa5c3eb1e21dc9770f3695fed
+Protocolo analizado  : TLS
+Perfil               : tls.xml (v0.1, CCN-STIC-807 ed. 2026-11)
+Categoría ENS        : ALTA
+Fecha de evaluación  : 21/12/2026
+
+------------------------------------------------------------------------------
+RESUMEN
+------------------------------------------------------------------------------
+Conexiones analizadas: 1
+  CONFORME            : 0
+  CONFORME CON AVISO  : 0
+  INDETERMINADO       : 0
+  NO CONFORME         : 1
+RESULTADO GLOBAL     : NO CONFORME
+
+------------------------------------------------------------------------------
+Conexión 0: 10.0.0.1:50000 -> 10.0.0.2:443  [SNI: servidor.test]
+Resultado: NO CONFORME
+  [AVISO] Versión del protocolo: TLS 1.2 (0x0303)
+          Motivo  : mecanismo L admitido en ALTA solo hasta el 31/12/2027 (apartado 6)
+  [ERROR] Cipher suite: TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (0xC030)
+          Esperado: mecanismo R, o L admitido en ALTA, según Tablas 4-2 y 6-1
+          Obtenido: TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (0xC030)
+          Motivo  : mecanismo L no admitido en categoría ALTA ni siquiera de forma temporal
+  [AVISO] Grupo DH / curva elíptica: secp384r1 (0x0018)
+          Motivo  : mecanismo L admitido en ALTA solo hasta el 31/12/2027 (apartado 6)
+  [AVISO] Algoritmo de firma (ServerKeyExchange): rsa_pss_rsae_sha256 (0x0804)
+          Motivo  : mecanismo L admitido en ALTA solo hasta el 31/12/2027 (apartado 6)
+  Información: el cliente ofrece mecanismos no autorizados (no negociados):
+    - suite: 0xC024, 0xC028, 0x006B, 0xC023, 0xC027, 0x0067, 0xC00A, 0xC014, 0x0039, 0xC009, 0xC013, 0x0033, 0x003D, 0x003C, 0x0035, 0x002F
+    - firma: 0x0807, 0x0808, 0x0809, 0x080A, 0x080B, 0x0303, 0x0301, 0x0302
+==============================================================================
+Fin del informe

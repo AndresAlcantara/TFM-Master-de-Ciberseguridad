@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+.vscode/
+.claude/
+
+# Informes generados al usar la aplicacion
+/informe_*.txt
