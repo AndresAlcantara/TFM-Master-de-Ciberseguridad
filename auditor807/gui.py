@@ -16,7 +16,7 @@ from tkinter import filedialog, messagebox, ttk
 
 from . import __version__
 from .auditoria import Auditoria, auditar, perfil_por_defecto
-from .evaluador import NIVELES
+from .evaluador import NIVELES, ofrecidos_no_autorizados
 from .extractores import EXTRACTORES
 from .modelo import ResultadoConexion, Veredicto
 from .perfiles import ErrorPerfil
@@ -30,6 +30,14 @@ COLORES = {
     Veredicto.NO_CONFORME: ("#7f1d1d", "#fee2e2"),
 }
 ETIQUETA_NOMBRE = {"tls": "SNI", "ssh": "Banner"}
+
+
+def _nombre_parametro(perfil, param_id: str) -> str:
+    """Nombre legible de un parámetro del perfil (busca también en los ámbitos)."""
+    for param in list(perfil.parametros.values()) + [p for a in perfil.ambitos for p in a.parametros.values()]:
+        if param.id == param_id:
+            return param.nombre
+    return param_id
 NOMBRES_NIVEL = {"BASICA": "BÁSICA", "MEDIA": "MEDIA", "ALTA": "ALTA"}
 
 
@@ -44,6 +52,7 @@ def _activar_alta_resolucion() -> None:
 
 
 RECURSOS = Path(__file__).resolve().parent.parent / "recursos"
+CAPTURAS = RECURSOS.parent / "capturas"  # capturas de prueba: carpeta inicial de «Examinar…»
 ICONO = RECURSOS / "icono.png"
 ICONO_WINDOWS = RECURSOS / "icono.ico"
 ID_APLICACION = "UNIR.TFM.Auditor807"
@@ -77,6 +86,48 @@ def _poner_icono(raiz: tk.Tk) -> None:
             raiz.iconbitmap(default=str(ICONO_WINDOWS))
         except tk.TclError:  # pragma: no cover
             pass
+        # La ventana real de Windows solo existe cuando Tk la muestra: se espera a ese momento
+        raiz.bind("<Map>", lambda evento: _icono_en_barra_de_tareas(raiz) if evento.widget is raiz else None,
+                  add="+")
+
+
+def _icono_en_barra_de_tareas(raiz: tk.Tk) -> None:
+    """Asigna el icono a la propia ventana con WM_SETICON (solo Windows).
+
+    Tk guarda el icono en la clase de la ventana (GCLP_HICON), pero la barra de tareas
+    de Windows 11 no lo usa: si la ventana no tiene icono propio, enseña el de
+    pythonw.exe. Por eso se cargan del .ico el tamaño pequeño y el grande y se envían
+    a la ventana. Si algo falla, la aplicación sigue funcionando con el icono de Tk.
+    """
+    if sys.platform != "win32" or not ICONO_WINDOWS.is_file():
+        return
+    try:
+        import ctypes
+        from ctypes import wintypes
+
+        user32 = ctypes.windll.user32
+        user32.LoadImageW.restype = wintypes.HANDLE
+        user32.LoadImageW.argtypes = [wintypes.HINSTANCE, wintypes.LPCWSTR, wintypes.UINT,
+                                      ctypes.c_int, ctypes.c_int, wintypes.UINT]
+        user32.SendMessageW.restype = wintypes.LPARAM
+        user32.SendMessageW.argtypes = [wintypes.HWND, wintypes.UINT, wintypes.WPARAM, wintypes.LPARAM]
+        WM_SETICON, ICON_SMALL, ICON_BIG = 0x0080, 0, 1
+        IMAGE_ICON, LR_LOADFROMFILE = 1, 0x0010
+        SM_CXICON, SM_CXSMICON = 11, 49
+
+        ventana = int(raiz.wm_frame(), 16)
+        if getattr(raiz, "_ventana_con_icono", None) == ventana:
+            return  # ya asignado (el evento se repite al restaurar la ventana)
+        raiz._ventana_con_icono = ventana
+        raiz._iconos_windows = []  # mantener los HICON vivos mientras exista la ventana
+        for tipo, metrica in ((ICON_SMALL, SM_CXSMICON), (ICON_BIG, SM_CXICON)):
+            lado = user32.GetSystemMetrics(metrica)
+            icono = user32.LoadImageW(None, str(ICONO_WINDOWS), IMAGE_ICON, lado, lado, LR_LOADFROMFILE)
+            if icono:
+                user32.SendMessageW(ventana, WM_SETICON, tipo, icono)
+                raiz._iconos_windows.append(icono)
+    except Exception:  # pragma: no cover - depende de la versión de Windows
+        pass
 
 
 class Aplicacion(ttk.Frame):
@@ -187,6 +238,7 @@ class Aplicacion(ttk.Frame):
         barra_h.grid(row=1, column=0, sticky="ew")
         for v, (texto, fondo) in COLORES.items():
             tabla.tag_configure(v.name, foreground=texto, background=fondo)
+        tabla.tag_configure("INFORMATIVO", foreground="#1e3a8a", background="#eff6ff")
         tabla.marco = marco  # type: ignore[attr-defined]
         return tabla
 
@@ -266,7 +318,7 @@ class Aplicacion(ttk.Frame):
 
     def _elegir_pcap(self) -> None:
         ruta = filedialog.askopenfilename(
-            title="Elige la captura de tráfico",
+            title="Elige la captura de tráfico", initialdir=str(CAPTURAS) if CAPTURAS.is_dir() else None,
             filetypes=[("Capturas de red", "*.pcap *.pcapng *.cap"), ("Todos los ficheros", "*.*")])
         if ruta:
             self.var_pcap.set(ruta)
@@ -366,8 +418,21 @@ class Aplicacion(ttk.Frame):
             self.tabla_hallazgos.insert("", "end", tags=(h.veredicto.name,), values=(
                 h.veredicto.texto, h.parametro, h.obtenido, h.esperado, h.detalle))
         notas = list(r.conexion.notas)
-        if not r.hallazgos and not notas:
-            notas.append("No hay parámetros negociados que evaluar.")
+        if not r.hallazgos:
+            # Sin negociación (p. ej. el servidor rechazó el handshake) no hay parámetros que
+            # evaluar: se explica en la tabla en vez de dejarla vacía.
+            motivo = " ".join(notas) or "No hay parámetros negociados que evaluar."
+            self.tabla_hallazgos.insert("", "end", tags=(r.veredicto.name,), values=(
+                r.veredicto.texto, "Negociación", "no observada en la captura",
+                "negociación completa entre cliente y servidor", motivo))
+            notas = []  # ya están en la tabla
+        perfil = self.auditoria.perfil
+        for param_id, valores in ofrecidos_no_autorizados(r.conexion, perfil).items():
+            self.tabla_hallazgos.insert("", "end", tags=("INFORMATIVO",), values=(
+                "Informativo", f"Ofrecido por el cliente: {_nombre_parametro(perfil, param_id)}",
+                ", ".join(valores), "solo mecanismos autorizados (R o L)",
+                "No cambia el veredicto, que depende de lo negociado, pero el cliente aceptaría "
+                "estos mecanismos si el servidor los eligiera."))
         self.var_notas.set("\n".join(f"• {n}" for n in notas))
         self.var_hallazgo.set("Selecciona una fila para ver el detalle completo.")
 
