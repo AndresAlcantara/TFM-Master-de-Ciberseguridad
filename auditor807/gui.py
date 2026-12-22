@@ -43,6 +43,42 @@ def _activar_alta_resolucion() -> None:
             pass
 
 
+RECURSOS = Path(__file__).resolve().parent.parent / "recursos"
+ICONO = RECURSOS / "icono.png"
+ICONO_WINDOWS = RECURSOS / "icono.ico"
+ID_APLICACION = "UNIR.TFM.Auditor807"
+
+
+def _identificar_en_windows() -> None:
+    """Da a la aplicación un identificador propio en Windows.
+
+    Sin él, Windows agrupa la ventana con pythonw.exe y la barra de tareas muestra
+    el icono de Python en vez del de la aplicación. Debe llamarse antes de crear la ventana.
+    """
+    if sys.platform == "win32":
+        try:
+            import ctypes
+            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(ID_APLICACION)
+        except Exception:  # pragma: no cover - depende de la versión de Windows
+            pass
+
+
+def _poner_icono(raiz: tk.Tk) -> None:
+    """Icono de la ventana (y del Dock en macOS / barra de tareas en Windows)."""
+    try:
+        imagen = tk.PhotoImage(file=str(ICONO))
+        raiz.iconphoto(True, imagen)
+        raiz._icono = imagen  # evita que el recolector de basura la elimine
+    except (tk.TclError, OSError):  # sin icono la aplicación funciona igual
+        pass
+    if sys.platform == "win32" and ICONO_WINDOWS.is_file():
+        try:
+            # El .ico trae cada tamaño dibujado aparte: se ve más nítido a 16 y 32 px
+            raiz.iconbitmap(default=str(ICONO_WINDOWS))
+        except tk.TclError:  # pragma: no cover
+            pass
+
+
 class Aplicacion(ttk.Frame):
     def __init__(self, raiz: tk.Tk, pcap_inicial: str | None = None):
         super().__init__(raiz, padding=12)
@@ -52,6 +88,7 @@ class Aplicacion(ttk.Frame):
         self.perfil_personalizado: str | None = None
 
         raiz.title(f"Auditor CCN-STIC-807  v{__version__}")
+        _poner_icono(raiz)
         raiz.geometry("1180x880")
         raiz.minsize(900, 700)
         self.grid(sticky="nsew")
@@ -377,6 +414,7 @@ class Aplicacion(ttk.Frame):
 def main(argv: list[str] | None = None) -> None:
     argv = sys.argv[1:] if argv is None else argv
     _activar_alta_resolucion()
+    _identificar_en_windows()
     raiz = tk.Tk()
     Aplicacion(raiz, argv[0] if argv else None)
     raiz.mainloop()

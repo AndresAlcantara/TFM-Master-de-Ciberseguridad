@@ -26,6 +26,18 @@ Arriba aparece el resultado global en color. Debajo están las conexiones encont
 
 También se puede abrir con `python -m auditor807.gui [captura.pcap]`.
 
+**Acceso directo con icono (Windows).** Un `.pyw` no puede llevar icono propio, así que para tenerlo en el Escritorio con el icono de la aplicación ejecuta una vez:
+
+```
+python herramientas\crear_acceso_directo.py [--menu-inicio]
+```
+
+Crea *Auditor 807* en el Escritorio (y en el menú Inicio con `--menu-inicio`). Usa el mismo Python con el que lo ejecutas y `recursos\icono.ico`. Si mueves la carpeta del proyecto, vuelve a ejecutarlo.
+
+### Interfaz gráfica (macOS)
+
+Doble clic en **`Auditor807.app`**, que debe quedarse dentro de la carpeta del proyecto. Usa el Python de `.venv/` si existe y busca tshark también en las rutas de Homebrew (`brew install wireshark`).
+
 ### Línea de comandos
 
 ```
@@ -65,11 +77,14 @@ auditor807/        código
   perfiles.py      carga y validación segura del perfil XML
   evaluador.py     reglas de cumplimiento
   informe.py       informe .txt
-Auditor807.pyw     lanzador de la interfaz (doble clic)
+Auditor807.pyw     lanzador de la interfaz (doble clic, Windows)
+Auditor807.app     lanzador de la interfaz (doble clic, macOS)
+recursos/          icono de la aplicación (.png, .ico para Windows, .icns para macOS)
 perfiles/          perfiles provisionales (tls.xml, ssh.xml)
 esquema/perfil.xsd XSD provisional
 capturas/          capturas de prueba por protocolo + esperados.json
-herramientas/      generadores de capturas (TLS con openssl, SSH con el cliente OpenSSH)
+herramientas/      generadores de capturas (TLS con openssl, SSH con el cliente OpenSSH),
+                   del icono (generar_icono.swift, png_a_ico.py) y del acceso directo de Windows
 tests/             pruebas (unittest)
 ```
 

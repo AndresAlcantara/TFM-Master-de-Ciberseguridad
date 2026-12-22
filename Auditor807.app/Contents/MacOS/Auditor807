@@ -1,0 +1,9 @@
+#!/bin/bash
+# Lanzador de la interfaz gráfica de auditor807 para macOS.
+# La app debe estar en la carpeta del proyecto (junto a auditor807/ y .venv/).
+PROYECTO="$(cd "$(dirname "$0")/../../.." && pwd)"
+# Al abrirse desde Finder no se hereda el PATH de la terminal: añadimos Homebrew (tshark).
+export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+cd "$PROYECTO" || exit 1
+if [ -x "$PROYECTO/.venv/bin/python" ]; then PY="$PROYECTO/.venv/bin/python"; else PY="$(command -v python3)"; fi
+exec "$PY" -m auditor807.gui "$@"
