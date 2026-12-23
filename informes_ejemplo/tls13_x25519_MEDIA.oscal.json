@@ -1,0 +1,396 @@
+{
+  "assessment-results": {
+    "uuid": "22df9213-9498-4d69-a436-11da4c33b32d",
+    "metadata": {
+      "title": "Resultados de auditoría CCN-STIC-807: tls13_x25519_heredado.pcap",
+      "last-modified": "2026-12-23T13:05:49+01:00",
+      "version": "0.1.0",
+      "oscal-version": "1.1.2",
+      "props": [
+        {
+          "name": "herramienta",
+          "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+          "value": "Auditor CCN-STIC-807 v0.1.0"
+        }
+      ]
+    },
+    "import-ap": {
+      "href": "#f13bae2e-e02c-4e80-9fd7-63153dfc5ec8",
+      "remarks": "No se dispone de un plan de evaluación en OSCAL: se referencia el perfil con los requisitos aplicados."
+    },
+    "results": [
+      {
+        "uuid": "4c22da27-9818-4f00-b9da-88e7d7c6cc16",
+        "title": "Auditoría TLS de tls13_x25519_heredado.pcap según CCN-STIC-807",
+        "description": "Comparación de los parámetros criptográficos negociados en 1 conexión TLS con el perfil tls.xml, para un sistema de categoría MEDIA del ENS, evaluado a 23/12/2026. Resultado global: CONFORME CON AVISO.",
+        "start": "2026-12-23T13:05:49+01:00",
+        "end": "2026-12-23T13:05:49+01:00",
+        "props": [
+          {
+            "name": "protocolo",
+            "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+            "value": "tls"
+          },
+          {
+            "name": "categoria-ens",
+            "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+            "value": "MEDIA"
+          },
+          {
+            "name": "fecha-evaluacion",
+            "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+            "value": "2026-12-23"
+          },
+          {
+            "name": "resultado-global",
+            "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+            "value": "conforme-con-aviso"
+          },
+          {
+            "name": "conexiones",
+            "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+            "value": "1"
+          }
+        ],
+        "local-definitions": {
+          "inventory-items": [
+            {
+              "uuid": "ac2cb91e-9537-4fa6-aaf6-c6704deaf6f4",
+              "description": "Servidor TLS 10.0.0.2:443 (conexión 0 de la captura)",
+              "props": [
+                {
+                  "name": "conexion",
+                  "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                  "value": "0"
+                },
+                {
+                  "name": "cliente",
+                  "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                  "value": "10.0.0.1:50000"
+                },
+                {
+                  "name": "servidor",
+                  "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                  "value": "10.0.0.2:443"
+                },
+                {
+                  "name": "nombre-servidor",
+                  "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                  "value": "servidor.test"
+                },
+                {
+                  "name": "veredicto-conexion",
+                  "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                  "value": "conforme-con-aviso"
+                }
+              ]
+            }
+          ]
+        },
+        "reviewed-controls": {
+          "description": "Requisitos del perfil tls.xml (CCN-STIC-807 ed. 2026-11) aplicables a lo negociado",
+          "control-selections": [
+            {
+              "include-all": {}
+            }
+          ]
+        },
+        "observations": [
+          {
+            "uuid": "8ccd8994-6cea-4ccd-846c-71b9360086be",
+            "title": "Versión del protocolo",
+            "description": "Versión del protocolo: TLS 1.3 (0x0304)",
+            "methods": [
+              "EXAMINE"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "ac2cb91e-9537-4fa6-aaf6-c6704deaf6f4",
+                "type": "inventory-item"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "href": "#e49f2df4-027f-4cdd-82d2-0cd88acbaae0",
+                "description": "Conexión 0 de la captura tls13_x25519_heredado.pcap"
+              }
+            ],
+            "collected": "2026-12-23T13:05:49+01:00",
+            "props": [
+              {
+                "name": "parametro",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "version"
+              },
+              {
+                "name": "obtenido",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "TLS 1.3 (0x0304)"
+              }
+            ]
+          },
+          {
+            "uuid": "8117668e-f57b-4030-a423-2d1917eb0f4f",
+            "title": "Cipher suite",
+            "description": "Cipher suite: TLS_AES_256_GCM_SHA384 (0x1302)",
+            "methods": [
+              "EXAMINE"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "ac2cb91e-9537-4fa6-aaf6-c6704deaf6f4",
+                "type": "inventory-item"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "href": "#e49f2df4-027f-4cdd-82d2-0cd88acbaae0",
+                "description": "Conexión 0 de la captura tls13_x25519_heredado.pcap"
+              }
+            ],
+            "collected": "2026-12-23T13:05:49+01:00",
+            "props": [
+              {
+                "name": "parametro",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "suite"
+              },
+              {
+                "name": "obtenido",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "TLS_AES_256_GCM_SHA384 (0x1302)"
+              }
+            ]
+          },
+          {
+            "uuid": "df3729a4-0cef-45dc-af54-70395583cd76",
+            "title": "Grupo de acuerdo de clave",
+            "description": "Grupo de acuerdo de clave: x25519 (0x001D)",
+            "methods": [
+              "EXAMINE"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "ac2cb91e-9537-4fa6-aaf6-c6704deaf6f4",
+                "type": "inventory-item"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "href": "#e49f2df4-027f-4cdd-82d2-0cd88acbaae0",
+                "description": "Conexión 0 de la captura tls13_x25519_heredado.pcap"
+              }
+            ],
+            "collected": "2026-12-23T13:05:49+01:00",
+            "props": [
+              {
+                "name": "parametro",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "grupo"
+              },
+              {
+                "name": "obtenido",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "x25519 (0x001D)"
+              }
+            ]
+          },
+          {
+            "uuid": "540c9b21-399d-4e55-a6eb-05ec03d7bccd",
+            "title": "Nota",
+            "description": "En TLS 1.3 el certificado va cifrado: no se puede comprobar el tamaño de la clave del servidor. Para que la configuración sea R, la guía exige al menos RSA de 4096 bits o curva de 384 bits (apartado 4, condición b).",
+            "methods": [
+              "EXAMINE"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "ac2cb91e-9537-4fa6-aaf6-c6704deaf6f4",
+                "type": "inventory-item"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "href": "#e49f2df4-027f-4cdd-82d2-0cd88acbaae0",
+                "description": "Conexión 0 de la captura tls13_x25519_heredado.pcap"
+              }
+            ],
+            "collected": "2026-12-23T13:05:49+01:00",
+            "props": [
+              {
+                "name": "tipo",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "nota"
+              }
+            ]
+          },
+          {
+            "uuid": "f6f9018e-2c28-4021-8fe1-0c456cd55920",
+            "title": "Ofrecido por el cliente y no autorizado: Algoritmo de firma (ServerKeyExchange)",
+            "description": "Solo informativo, no cambia el resultado: 0x0905, 0x0906, 0x0904, 0x0807, 0x0808, 0x081A, 0x081B, 0x081C, 0x0809, 0x080A, 0x080B",
+            "methods": [
+              "EXAMINE"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "ac2cb91e-9537-4fa6-aaf6-c6704deaf6f4",
+                "type": "inventory-item"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "href": "#e49f2df4-027f-4cdd-82d2-0cd88acbaae0",
+                "description": "Conexión 0 de la captura tls13_x25519_heredado.pcap"
+              }
+            ],
+            "collected": "2026-12-23T13:05:49+01:00",
+            "props": [
+              {
+                "name": "tipo",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "ofrecido-no-autorizado"
+              },
+              {
+                "name": "parametro",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "firma"
+              }
+            ]
+          }
+        ],
+        "findings": [
+          {
+            "uuid": "d7634b56-102c-4349-8403-6563f15fc6df",
+            "title": "Versión del protocolo: CONFORME",
+            "description": "Versión del protocolo: conforme",
+            "target": {
+              "type": "objective-id",
+              "target-id": "tls-version",
+              "status": {
+                "state": "satisfied",
+                "reason": "pass"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "8ccd8994-6cea-4ccd-846c-71b9360086be"
+              }
+            ],
+            "props": [
+              {
+                "name": "veredicto",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "conforme"
+              },
+              {
+                "name": "esperado",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "mecanismo autorizado (R o L) según Tabla 4-1"
+              }
+            ]
+          },
+          {
+            "uuid": "f8d3e6fc-e9f6-4f17-8dd8-77c976941cde",
+            "title": "Cipher suite: CONFORME",
+            "description": "Cipher suite: conforme",
+            "target": {
+              "type": "objective-id",
+              "target-id": "tls-suite",
+              "status": {
+                "state": "satisfied",
+                "reason": "pass"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "8117668e-f57b-4030-a423-2d1917eb0f4f"
+              }
+            ],
+            "props": [
+              {
+                "name": "veredicto",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "conforme"
+              },
+              {
+                "name": "esperado",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "mecanismo autorizado (R o L) según Tabla 4-5"
+              }
+            ]
+          },
+          {
+            "uuid": "131dd7dc-175b-4b4d-b9ea-7cba41df254b",
+            "title": "Grupo de acuerdo de clave: CONFORME CON AVISO",
+            "description": "mecanismo heredado (L): autorizado, pero no apto para una configuración QR",
+            "target": {
+              "type": "objective-id",
+              "target-id": "tls-grupo",
+              "status": {
+                "state": "satisfied",
+                "reason": "pass"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "df3729a4-0cef-45dc-af54-70395583cd76"
+              }
+            ],
+            "props": [
+              {
+                "name": "veredicto",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "conforme-con-aviso"
+              },
+              {
+                "name": "esperado",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "mecanismo autorizado (R o L) según Tabla 4-6"
+              },
+              {
+                "name": "motivo",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "mecanismo heredado (L): autorizado, pero no apto para una configuración QR"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "back-matter": {
+      "resources": [
+        {
+          "uuid": "e49f2df4-027f-4cdd-82d2-0cd88acbaae0",
+          "title": "Captura tls13_x25519_heredado.pcap",
+          "description": "Captura de tráfico analizada (evidencia)",
+          "rlinks": [
+            {
+              "href": "tls13_x25519_heredado.pcap",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "59550773994ee56f35ce051d71c6d8b871aefb472e38f6ef394ed5702be681fe"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "f13bae2e-e02c-4e80-9fd7-63153dfc5ec8",
+          "title": "Perfil tls.xml",
+          "description": "Requisitos de CCN-STIC-807 ed. 2026-11, versión 0.1 del perfil",
+          "rlinks": [
+            {
+              "href": "tls.xml",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "7464019e50877231706b1a39a86534113ed56bf7b44b0d2be0d1b258c8e028e1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

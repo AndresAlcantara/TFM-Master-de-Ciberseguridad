@@ -119,10 +119,13 @@ def evaluar_conexion(conexion: Conexion, perfil: Perfil, nivel: str, fecha: date
         for param in lista:
             if param.id not in conexion.negociado:
                 hallazgos.append(Hallazgo(param.nombre, "no observable en la captura",
-                                          _esperado(param, nivel, False), Veredicto.INDETERMINADO))
+                                          _esperado(param, nivel, False), Veredicto.INDETERMINADO,
+                                          parametro_id=param.id))
                 continue
             for valor in conexion.negociado[param.id]:  # lista vacía = no aplica
-                hallazgos.append(evaluar_valor(param, valor, conexion, perfil, nivel, fecha, aplicables))
+                h = evaluar_valor(param, valor, conexion, perfil, nivel, fecha, aplicables)
+                h.parametro_id = param.id
+                hallazgos.append(h)
     return ResultadoConexion(conexion, hallazgos)
 
 

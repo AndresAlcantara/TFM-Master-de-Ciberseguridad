@@ -1,33 +1,57 @@
-==============================================================================
-INFORME DE AUDITORÍA DE TRÁFICO DE RED - CCN-STIC-807
-==============================================================================
-Fecha de realización : 23/12/2026 12:37:55 +0100
-Captura              : tls13_x25519_heredado.pcap
-SHA-256 de la captura: 59550773994ee56f35ce051d71c6d8b871aefb472e38f6ef394ed5702be681fe
-Protocolo analizado  : TLS
-Perfil               : tls.xml (v0.1, CCN-STIC-807 ed. 2026-11)
-Categoría ENS        : MEDIA
-Fecha de evaluación  : 23/12/2026
+========================================================================================
+                 INFORME DE AUDITORÍA DE TRÁFICO DE RED · CCN-STIC-807
+========================================================================================
 
-------------------------------------------------------------------------------
+  RESULTADO GLOBAL: CONFORME CON AVISO
+  1 conexión TLS · categoría MEDIA · evaluado a 23/12/2026
+
+DATOS DE LA AUDITORÍA
+----------------------------------------------------------------------------------------
+  Fecha de realización  23/12/2026 13:05:49 +0100
+  Captura               tls13_x25519_heredado.pcap
+  SHA-256 de la captura 59550773994ee56f35ce051d71c6d8b871aefb472e38f6ef394ed5702be681fe
+  Protocolo analizado   TLS
+  Perfil                tls.xml (v0.1, CCN-STIC-807 ed. 2026-11)
+  Categoría ENS         MEDIA
+  Fecha de evaluación   23/12/2026
+
 RESUMEN
-------------------------------------------------------------------------------
-Conexiones analizadas: 1
-  CONFORME            : 0
-  CONFORME CON AVISO  : 1
-  INDETERMINADO       : 0
-  NO CONFORME         : 0
-RESULTADO GLOBAL     : CONFORME CON AVISO
+----------------------------------------------------------------------------------------
+  Conforme              0
+  Conforme con aviso    1
+  Indeterminado         0
+  No conforme           0
 
-------------------------------------------------------------------------------
-Conexión 0: 10.0.0.1:50000 -> 10.0.0.2:443  [SNI: servidor.test]
-Resultado: CONFORME CON AVISO
-  [OK]    Versión del protocolo: TLS 1.3 (0x0304)
-  [OK]    Cipher suite: TLS_AES_256_GCM_SHA384 (0x1302)
+  #    Cliente                 Servidor                Resultado
+  0    10.0.0.1:50000          10.0.0.2:443            CONFORME CON AVISO
+
+CONEXIÓN 0 · CONFORME CON AVISO
+----------------------------------------------------------------------------------------
+  10.0.0.1:50000 -> 10.0.0.2:443   SNI: servidor.test
+
+  [ OK  ] Versión del protocolo: TLS 1.3 (0x0304)
+  [ OK  ] Cipher suite: TLS_AES_256_GCM_SHA384 (0x1302)
   [AVISO] Grupo de acuerdo de clave: x25519 (0x001D)
-          Motivo  : mecanismo heredado (L): autorizado, pero no apto para una configuración QR
-  Nota: En TLS 1.3 el certificado va cifrado: no se puede comprobar el tamaño de la clave del servidor. Para que la configuración sea R, la guía exige al menos RSA de 4096 bits o curva de 384 bits (apartad...
-  Información: el cliente ofrece mecanismos no autorizados (no negociados):
-    - firma: 0x0905, 0x0906, 0x0904, 0x0807, 0x0808, 0x081A, 0x081B, 0x081C, 0x0809, 0x080A, 0x080B
-==============================================================================
-Fin del informe
+
+  Notas:
+    - En TLS 1.3 el certificado va cifrado: no se puede comprobar el tamaño de la clave
+      del servidor. Para que la configuración sea R, la guía exige al menos RSA de 4096
+      bits o curva de 384 bits (apartado 4, condición b).
+
+  Ofrecido por el cliente y no autorizado (solo informativo, no cambia el resultado):
+    - Algoritmo de firma (ServerKeyExchange): 0x0905, 0x0906, 0x0904, 0x0807, 0x0808,
+      0x081A, 0x081B, 0x081C, 0x0809, 0x080A, 0x080B
+
+LEYENDA
+----------------------------------------------------------------------------------------
+  [ OK  ] Conforme: mecanismo recomendado (R).
+  [AVISO] Conforme con aviso: mecanismo heredado (L), autorizado pero no apto para una
+          configuración resistente a la computación cuántica (QR).
+  [  ?  ] Indeterminado: la captura no permite comprobarlo.
+  [ERROR] No conforme: mecanismo no autorizado o condición de la guía incumplida.
+
+  El resultado de cada conexión es el peor de sus parámetros, y el global, el peor de
+  las conexiones.
+
+========================================================================================
+Fin del informe · Auditor CCN-STIC-807 v0.1.0

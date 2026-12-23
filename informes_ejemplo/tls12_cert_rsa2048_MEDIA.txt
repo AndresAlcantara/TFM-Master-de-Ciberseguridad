@@ -1,43 +1,61 @@
-==============================================================================
-INFORME DE AUDITORÍA DE TRÁFICO DE RED - CCN-STIC-807
-==============================================================================
-Fecha de realización : 23/12/2026 12:37:56 +0100
-Captura              : tls12_cert_rsa2048_no_conforme.pcap
-SHA-256 de la captura: feb52f95c6faba309f3b393625cd3fdd3f181071c612913944feca944ab75948
-Protocolo analizado  : TLS
-Perfil               : tls.xml (v0.1, CCN-STIC-807 ed. 2026-11)
-Categoría ENS        : MEDIA
-Fecha de evaluación  : 23/12/2026
+========================================================================================
+                 INFORME DE AUDITORÍA DE TRÁFICO DE RED · CCN-STIC-807
+========================================================================================
 
-------------------------------------------------------------------------------
+  RESULTADO GLOBAL: NO CONFORME
+  1 conexión TLS · categoría MEDIA · evaluado a 23/12/2026
+
+DATOS DE LA AUDITORÍA
+----------------------------------------------------------------------------------------
+  Fecha de realización  23/12/2026 13:05:49 +0100
+  Captura               tls12_cert_rsa2048_no_conforme.pcap
+  SHA-256 de la captura feb52f95c6faba309f3b393625cd3fdd3f181071c612913944feca944ab75948
+  Protocolo analizado   TLS
+  Perfil                tls.xml (v0.1, CCN-STIC-807 ed. 2026-11)
+  Categoría ENS         MEDIA
+  Fecha de evaluación   23/12/2026
+
 RESUMEN
-------------------------------------------------------------------------------
-Conexiones analizadas: 1
-  CONFORME            : 0
-  CONFORME CON AVISO  : 0
-  INDETERMINADO       : 0
-  NO CONFORME         : 1
-RESULTADO GLOBAL     : NO CONFORME
+----------------------------------------------------------------------------------------
+  Conforme              0
+  Conforme con aviso    0
+  Indeterminado         0
+  No conforme           1
 
-------------------------------------------------------------------------------
-Conexión 0: 10.0.0.1:50000 -> 10.0.0.2:443  [SNI: servidor.test]
-Resultado: NO CONFORME
+  #    Cliente                 Servidor                Resultado
+  0    10.0.0.1:50000          10.0.0.2:443            NO CONFORME
+
+CONEXIÓN 0 · NO CONFORME
+----------------------------------------------------------------------------------------
+  10.0.0.1:50000 -> 10.0.0.2:443   SNI: servidor.test
+
   [AVISO] Versión del protocolo: TLS 1.2 (0x0303)
-          Motivo  : mecanismo heredado (L): autorizado, pero no apto para una configuración QR
   [AVISO] Cipher suite: TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (0xC030)
-          Motivo  : mecanismo heredado (L): autorizado, pero no apto para una configuración QR
   [AVISO] Grupo DH / curva elíptica: secp384r1 (0x0018)
-          Motivo  : mecanismo heredado (L): autorizado, pero no apto para una configuración QR
   [AVISO] Algoritmo de firma (ServerKeyExchange): rsa_pss_rsae_sha256 (0x0804)
-          Motivo  : mecanismo heredado (L): autorizado, pero no apto para una configuración QR
-  [ERROR] Clave pública del certificado del servidor: RSA con módulo de 2048 bits
-          Esperado: RSA con módulo de al menos 3072 bits
+  [ERROR] Clave pública del certificado del servidor
           Obtenido: RSA con módulo de 2048 bits
-          Motivo  : módulo de 2048 bits, inferior al mínimo
-  [AVISO] Algoritmo de firma del certificado: sha256WithRSAEncryption (1.2.840.113549.1.1.11)
-          Motivo  : mecanismo heredado (L): autorizado, pero no apto para una configuración QR
-  Información: el cliente ofrece mecanismos no autorizados (no negociados):
-    - suite: 0xC024, 0xC028, 0x006B, 0xC023, 0xC027, 0x0067, 0xC00A, 0xC014, 0x0039, 0xC009, 0xC013, 0x0033, 0x003D, 0x003C, 0x0035, 0x002F
-    - firma: 0x0807, 0x0808, 0x0809, 0x080A, 0x080B, 0x0303, 0x0301, 0x0302
-==============================================================================
-Fin del informe
+          Esperado: RSA con módulo de al menos 3072 bits
+          Motivo:   módulo de 2048 bits, inferior al mínimo
+  [AVISO] Algoritmo de firma del certificado:
+          sha256WithRSAEncryption (1.2.840.113549.1.1.11)
+
+  Ofrecido por el cliente y no autorizado (solo informativo, no cambia el resultado):
+    - Cipher suite: 0xC024, 0xC028, 0x006B, 0xC023, 0xC027, 0x0067, 0xC00A, 0xC014,
+      0x0039, 0xC009, 0xC013, 0x0033, 0x003D, 0x003C, 0x0035, 0x002F
+    - Algoritmo de firma (ServerKeyExchange): 0x0807, 0x0808, 0x0809, 0x080A, 0x080B,
+      0x0303, 0x0301, 0x0302
+
+LEYENDA
+----------------------------------------------------------------------------------------
+  [ OK  ] Conforme: mecanismo recomendado (R).
+  [AVISO] Conforme con aviso: mecanismo heredado (L), autorizado pero no apto para una
+          configuración resistente a la computación cuántica (QR).
+  [  ?  ] Indeterminado: la captura no permite comprobarlo.
+  [ERROR] No conforme: mecanismo no autorizado o condición de la guía incumplida.
+
+  El resultado de cada conexión es el peor de sus parámetros, y el global, el peor de
+  las conexiones.
+
+========================================================================================
+Fin del informe · Auditor CCN-STIC-807 v0.1.0

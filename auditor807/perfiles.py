@@ -81,6 +81,13 @@ class Perfil:
     parametros: dict[str, Parametro] = field(default_factory=dict)
     ambitos: list[Ambito] = field(default_factory=list)
 
+    def nombre_parametro(self, param_id: str) -> str:
+        """Nombre legible de un parámetro (busca también en los ámbitos)."""
+        for param in [*self.parametros.values(), *(p for a in self.ambitos for p in a.parametros.values())]:
+            if param.id == param_id:
+                return param.nombre
+        return param_id
+
     def parametros_aplicables(self, negociado: dict[str, list[str]]) -> list[Parametro]:
         """Parámetros globales más los de los ámbitos cuya condición se cumple."""
         aplicables = list(self.parametros.values())

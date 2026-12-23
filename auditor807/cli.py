@@ -46,6 +46,8 @@ def construir_parser() -> argparse.ArgumentParser:
     p.add_argument("--fecha", type=_fecha, default=None,
                    help="fecha en la que se evalúa el cumplimiento, AAAA-MM-DD (por defecto hoy)")
     p.add_argument("--salida", help="fichero del informe (por defecto informe_<protocolo>_<fecha>.txt)")
+    p.add_argument("--oscal", metavar="FICHERO",
+                   help="guarda también los resultados en OSCAL Assessment Results (JSON)")
     p.add_argument("--tshark", help="ruta del ejecutable tshark si no está en el PATH")
     p.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     return p
@@ -63,12 +65,15 @@ def main(argv: list[str] | None = None) -> int:
         f"informe_{args.protocolo}_{datetime.now():%Y%m%d_%H%M%S}.txt")
     try:
         salida.write_text(a.informe, encoding="utf-8")
+        if args.oscal:
+            Path(args.oscal).write_text(a.informe_oscal, encoding="utf-8")
     except OSError as exc:
         print(f"Error: no se puede escribir el informe: {exc}", file=sys.stderr)
         return SALIDA_ERROR
 
     global_ = a.veredicto_global
-    print(f"Resultado: {global_.texto} ({len(a.resultados)} conexiones). Informe: {salida}")
+    print(f"Resultado: {global_.texto} ({len(a.resultados)} conexiones). Informe: {salida}"
+          + (f" (OSCAL: {args.oscal})" if args.oscal else ""))
     if global_ == Veredicto.NO_CONFORME:
         return SALIDA_NO_CONFORME
     if global_ == Veredicto.INDETERMINADO:

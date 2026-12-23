@@ -2,10 +2,10 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
-from . import informe
+from . import informe, oscal
 from .evaluador import evaluar
 from .extractores import EXTRACTORES
 from .modelo import ResultadoConexion, Veredicto
@@ -27,7 +27,8 @@ class Auditoria:
     fecha: date
     perfil: Perfil
     resultados: list[ResultadoConexion]
-    informe: str
+    informe: str             # texto plano (.txt)
+    informe_oscal: str = ""  # OSCAL Assessment Results (JSON)
 
     @property
     def veredicto_global(self) -> Veredicto:
@@ -47,5 +48,7 @@ def auditar(pcap: str, protocolo: str, nivel: str, fecha: date | None = None,
         raise ErrorPerfil(f"El perfil es de {perfil.protocolo.upper()} y se ha pedido {protocolo.upper()}")
     conexiones = EXTRACTORES[protocolo](pcap, tshark=tshark)
     resultados = evaluar(conexiones, perfil, nivel, fecha)
-    texto = informe.generar(resultados, perfil, pcap, protocolo, nivel, fecha)
-    return Auditoria(pcap, protocolo, nivel, fecha, perfil, resultados, texto)
+    ahora = datetime.now().astimezone()
+    texto = informe.generar(resultados, perfil, pcap, protocolo, nivel, fecha, ahora)
+    resultados_oscal = oscal.generar_oscal(resultados, perfil, pcap, protocolo, nivel, fecha, ahora)
+    return Auditoria(pcap, protocolo, nivel, fecha, perfil, resultados, texto, resultados_oscal)

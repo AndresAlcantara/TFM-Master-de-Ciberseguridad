@@ -2,7 +2,7 @@
 
 Aplicación del TFM *Diseño y desarrollo de una aplicación para la auditoría de tráfico de red de acuerdo con los requisitos de la guía CCN-STIC-807* (UNIR, Máster en Ciberseguridad).
 
-Lee una captura PCAP/PCAPNG, extrae los parámetros criptográficos negociados y los compara con un perfil XML basado en la CCN-STIC-807. El resultado se escribe en un informe `.txt`.
+Lee una captura PCAP/PCAPNG, extrae los parámetros criptográficos negociados y los compara con un perfil XML basado en la CCN-STIC-807. El resultado se escribe en un informe `.txt` y, si se pide, también en [OSCAL Assessment Results](https://pages.nist.gov/OSCAL/) (JSON), para que lo lean otras herramientas.
 
 **Estado:** TLS y SSH funcionando. IPsec pendiente. Los perfiles y el XSD son provisionales (v0.1).
 
@@ -22,7 +22,7 @@ Doble clic en **`Auditor807.pyw`**. En la ventana:
 2. Elige el **protocolo** (TLS o SSH), la **categoría ENS** del sistema y, si quieres, otra **fecha de evaluación** (por ejemplo, 2028-01-01 para ver qué pasa cuando vence el plazo del apartado 6).
 3. Pulsa **Auditar**.
 
-Arriba aparece el resultado global en color. Debajo están las conexiones encontradas y, para la conexión seleccionada, cada parámetro con lo obtenido, lo esperado y el motivo. **Ver informe completo** y **Guardar informe .txt…** dan el mismo informe que la línea de comandos.
+Arriba aparece el resultado global en color. Debajo están las conexiones encontradas y, para la conexión seleccionada, cada parámetro con lo obtenido, lo esperado y el motivo. **Ver informe completo** muestra el informe de texto y **Guardar informe…** guarda el .txt o los resultados en OSCAL (.json), según el tipo que se elija al guardar. Es el mismo informe que da la línea de comandos.
 
 También se puede abrir con `python -m auditor807.gui [captura.pcap]`.
 
@@ -41,7 +41,7 @@ Doble clic en **`Auditor807.app`**, que debe quedarse dentro de la carpeta del p
 ### Línea de comandos
 
 ```
-python -m auditor807 --pcap captura.pcap --protocolo tls|ssh [--nivel BASICA|MEDIA|ALTA] [--fecha AAAA-MM-DD] [--perfil perfiles/tls.xml] [--salida informe.txt]
+python -m auditor807 --pcap captura.pcap --protocolo tls|ssh [--nivel BASICA|MEDIA|ALTA] [--fecha AAAA-MM-DD] [--perfil perfiles/tls.xml] [--salida informe.txt] [--oscal resultados.json]
 ```
 
 | Código de salida | Significado |
@@ -81,6 +81,7 @@ auditor807/        código
   x509.py          lectura mínima del certificado (DER) del servidor
   grupos_dh.py     reconocimiento de los grupos DH estándar por su primo
   informe.py       informe .txt
+  oscal.py         resultados en OSCAL Assessment Results (JSON)
 Auditor807.pyw     lanzador de la interfaz (doble clic, Windows)
 Auditor807.app     lanzador de la interfaz (doble clic, macOS)
 recursos/          icono de la aplicación (.png, .ico para Windows, .icns para macOS)

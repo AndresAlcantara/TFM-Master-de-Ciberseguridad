@@ -283,7 +283,7 @@ class Aplicacion(ttk.Frame):
         self.boton_ver = ttk.Button(barra, text="Ver informe completo", command=self._ver_informe,
                                     state="disabled")
         self.boton_ver.pack(side="left")
-        self.boton_guardar = ttk.Button(barra, text="Guardar informe .txt…", command=self._guardar_informe,
+        self.boton_guardar = ttk.Button(barra, text="Guardar informe…", command=self._guardar_informe,
                                         state="disabled")
         self.boton_guardar.pack(side="left", padx=8)
 
@@ -455,7 +455,7 @@ class Aplicacion(ttk.Frame):
         marco.rowconfigure(0, weight=1)
         texto.insert("1.0", self.auditoria.informe)
         texto.configure(state="disabled")
-        ttk.Button(marco, text="Guardar informe .txt…", command=self._guardar_informe).grid(
+        ttk.Button(marco, text="Guardar informe…", command=self._guardar_informe).grid(
             row=2, column=0, sticky="w", pady=(8, 0))
 
     def _guardar_informe(self) -> None:
@@ -465,11 +465,13 @@ class Aplicacion(ttk.Frame):
         ruta = filedialog.asksaveasfilename(
             title="Guardar informe", defaultextension=".txt",
             initialfile=f"informe_{a.protocolo}_{Path(a.pcap).stem}_{datetime.now():%Y%m%d_%H%M%S}.txt",
-            filetypes=[("Texto", "*.txt")])
+            filetypes=[("Informe de texto (.txt)", "*.txt"), ("OSCAL Assessment Results (.json)", "*.json")])
         if not ruta:
             return
+        # El formato se decide por la extensión elegida
+        contenido = a.informe_oscal if Path(ruta).suffix.lower() == ".json" else a.informe
         try:
-            Path(ruta).write_text(a.informe, encoding="utf-8")
+            Path(ruta).write_text(contenido, encoding="utf-8")
         except OSError as exc:
             messagebox.showerror("No se ha podido guardar", str(exc))
             return

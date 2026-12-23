@@ -1,0 +1,608 @@
+{
+  "assessment-results": {
+    "uuid": "414aefbe-18c0-4f49-b851-0110df444554",
+    "metadata": {
+      "title": "Resultados de auditoría CCN-STIC-807: ssh_ctr_con_sha1_no_conforme.pcap",
+      "last-modified": "2026-12-23T13:05:50+01:00",
+      "version": "0.1.0",
+      "oscal-version": "1.1.2",
+      "props": [
+        {
+          "name": "herramienta",
+          "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+          "value": "Auditor CCN-STIC-807 v0.1.0"
+        }
+      ]
+    },
+    "import-ap": {
+      "href": "#f6345d5e-f59a-4f5f-9023-bff398cab41b",
+      "remarks": "No se dispone de un plan de evaluación en OSCAL: se referencia el perfil con los requisitos aplicados."
+    },
+    "results": [
+      {
+        "uuid": "b145faf9-e882-4a98-9c34-231f75b25bf6",
+        "title": "Auditoría SSH de ssh_ctr_con_sha1_no_conforme.pcap según CCN-STIC-807",
+        "description": "Comparación de los parámetros criptográficos negociados en 1 conexión SSH con el perfil ssh.xml, para un sistema de categoría MEDIA del ENS, evaluado a 23/12/2026. Resultado global: NO CONFORME.",
+        "start": "2026-12-23T13:05:50+01:00",
+        "end": "2026-12-23T13:05:50+01:00",
+        "props": [
+          {
+            "name": "protocolo",
+            "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+            "value": "ssh"
+          },
+          {
+            "name": "categoria-ens",
+            "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+            "value": "MEDIA"
+          },
+          {
+            "name": "fecha-evaluacion",
+            "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+            "value": "2026-12-23"
+          },
+          {
+            "name": "resultado-global",
+            "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+            "value": "no-conforme"
+          },
+          {
+            "name": "conexiones",
+            "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+            "value": "1"
+          }
+        ],
+        "local-definitions": {
+          "inventory-items": [
+            {
+              "uuid": "2a2d18cd-5b29-4f36-8919-aad2d1192e65",
+              "description": "Servidor SSH 10.0.0.2:22 (conexión 0 de la captura)",
+              "props": [
+                {
+                  "name": "conexion",
+                  "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                  "value": "0"
+                },
+                {
+                  "name": "cliente",
+                  "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                  "value": "10.0.0.1:50000"
+                },
+                {
+                  "name": "servidor",
+                  "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                  "value": "10.0.0.2:22"
+                },
+                {
+                  "name": "nombre-servidor",
+                  "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                  "value": "SSH-2.0-ServidorPrueba_1.0"
+                },
+                {
+                  "name": "veredicto-conexion",
+                  "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                  "value": "no-conforme"
+                }
+              ]
+            }
+          ]
+        },
+        "reviewed-controls": {
+          "description": "Requisitos del perfil ssh.xml (CCN-STIC-807 ed. 2026-11) aplicables a lo negociado",
+          "control-selections": [
+            {
+              "include-all": {}
+            }
+          ]
+        },
+        "observations": [
+          {
+            "uuid": "3db4d222-b786-443d-846f-1776f734acf2",
+            "title": "Versión del protocolo",
+            "description": "Versión del protocolo: SSHv2 (2.0)",
+            "methods": [
+              "EXAMINE"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "2a2d18cd-5b29-4f36-8919-aad2d1192e65",
+                "type": "inventory-item"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "href": "#275d3127-e40c-4064-8d9b-edd03791ce3e",
+                "description": "Conexión 0 de la captura ssh_ctr_con_sha1_no_conforme.pcap"
+              }
+            ],
+            "collected": "2026-12-23T13:05:50+01:00",
+            "props": [
+              {
+                "name": "parametro",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "version"
+              },
+              {
+                "name": "obtenido",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "SSHv2 (2.0)"
+              }
+            ]
+          },
+          {
+            "uuid": "54e13826-0c3f-4b3f-bb35-590b8b3d4da7",
+            "title": "Intercambio de claves",
+            "description": "Intercambio de claves: ecdh-sha2-nistp256",
+            "methods": [
+              "EXAMINE"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "2a2d18cd-5b29-4f36-8919-aad2d1192e65",
+                "type": "inventory-item"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "href": "#275d3127-e40c-4064-8d9b-edd03791ce3e",
+                "description": "Conexión 0 de la captura ssh_ctr_con_sha1_no_conforme.pcap"
+              }
+            ],
+            "collected": "2026-12-23T13:05:50+01:00",
+            "props": [
+              {
+                "name": "parametro",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "kex"
+              },
+              {
+                "name": "obtenido",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "ecdh-sha2-nistp256"
+              }
+            ]
+          },
+          {
+            "uuid": "f87d5eb5-0ad6-45ca-9468-3d81d928ea98",
+            "title": "Algoritmo de clave de host",
+            "description": "Algoritmo de clave de host: ecdsa-sha2-nistp256",
+            "methods": [
+              "EXAMINE"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "2a2d18cd-5b29-4f36-8919-aad2d1192e65",
+                "type": "inventory-item"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "href": "#275d3127-e40c-4064-8d9b-edd03791ce3e",
+                "description": "Conexión 0 de la captura ssh_ctr_con_sha1_no_conforme.pcap"
+              }
+            ],
+            "collected": "2026-12-23T13:05:50+01:00",
+            "props": [
+              {
+                "name": "parametro",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "clave_host"
+              },
+              {
+                "name": "obtenido",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "ecdsa-sha2-nistp256"
+              }
+            ]
+          },
+          {
+            "uuid": "df202c05-857c-4d5d-b241-40e22258623b",
+            "title": "Algoritmo de cifrado",
+            "description": "Algoritmo de cifrado: aes128-ctr + hmac-sha1",
+            "methods": [
+              "EXAMINE"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "2a2d18cd-5b29-4f36-8919-aad2d1192e65",
+                "type": "inventory-item"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "href": "#275d3127-e40c-4064-8d9b-edd03791ce3e",
+                "description": "Conexión 0 de la captura ssh_ctr_con_sha1_no_conforme.pcap"
+              }
+            ],
+            "collected": "2026-12-23T13:05:50+01:00",
+            "props": [
+              {
+                "name": "parametro",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "cifrado"
+              },
+              {
+                "name": "obtenido",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "aes128-ctr + hmac-sha1"
+              }
+            ]
+          },
+          {
+            "uuid": "9ae47147-d259-46b2-8b66-60517bf4e616",
+            "title": "Algoritmo MAC",
+            "description": "Algoritmo MAC: hmac-sha1",
+            "methods": [
+              "EXAMINE"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "2a2d18cd-5b29-4f36-8919-aad2d1192e65",
+                "type": "inventory-item"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "href": "#275d3127-e40c-4064-8d9b-edd03791ce3e",
+                "description": "Conexión 0 de la captura ssh_ctr_con_sha1_no_conforme.pcap"
+              }
+            ],
+            "collected": "2026-12-23T13:05:50+01:00",
+            "props": [
+              {
+                "name": "parametro",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "mac"
+              },
+              {
+                "name": "obtenido",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "hmac-sha1"
+              }
+            ]
+          },
+          {
+            "uuid": "d5d71185-e960-422d-a349-3ffa7ca693b6",
+            "title": "Ofrecido por el cliente y no autorizado: Intercambio de claves",
+            "description": "Solo informativo, no cambia el resultado: sntrup761x25519-sha512, sntrup761x25519-sha512@openssh.com, curve25519-sha256, curve25519-sha256@libssh.org, diffie-hellman-group14-sha256",
+            "methods": [
+              "EXAMINE"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "2a2d18cd-5b29-4f36-8919-aad2d1192e65",
+                "type": "inventory-item"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "href": "#275d3127-e40c-4064-8d9b-edd03791ce3e",
+                "description": "Conexión 0 de la captura ssh_ctr_con_sha1_no_conforme.pcap"
+              }
+            ],
+            "collected": "2026-12-23T13:05:50+01:00",
+            "props": [
+              {
+                "name": "tipo",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "ofrecido-no-autorizado"
+              },
+              {
+                "name": "parametro",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "kex"
+              }
+            ]
+          },
+          {
+            "uuid": "ce12a2be-a687-42ce-8be3-863977cdf2eb",
+            "title": "Ofrecido por el cliente y no autorizado: Algoritmo de clave de host",
+            "description": "Solo informativo, no cambia el resultado: ssh-ed25519-cert-v01@openssh.com, ecdsa-sha2-nistp256-cert-v01@openssh.com, ecdsa-sha2-nistp384-cert-v01@openssh.com, ecdsa-sha2-nistp521-cert-v01@openssh.com, sk-ssh-ed25519-cert-v01@openssh.com, sk-ecdsa-sha2-nistp256-cert-v01@openssh.com, rsa-sha2-512-cert-v01@openssh.com, rsa-sha2-256-cert-v01@openssh.com, ssh-ed25519, sk-ssh-ed25519@openssh.com, sk-ecdsa-sha2-nistp256@openssh.com, rsa-sha2-512, rsa-sha2-256",
+            "methods": [
+              "EXAMINE"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "2a2d18cd-5b29-4f36-8919-aad2d1192e65",
+                "type": "inventory-item"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "href": "#275d3127-e40c-4064-8d9b-edd03791ce3e",
+                "description": "Conexión 0 de la captura ssh_ctr_con_sha1_no_conforme.pcap"
+              }
+            ],
+            "collected": "2026-12-23T13:05:50+01:00",
+            "props": [
+              {
+                "name": "tipo",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "ofrecido-no-autorizado"
+              },
+              {
+                "name": "parametro",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "clave_host"
+              }
+            ]
+          },
+          {
+            "uuid": "3a940491-57ee-4d20-8ef7-0c40379b180a",
+            "title": "Ofrecido por el cliente y no autorizado: Algoritmo de cifrado",
+            "description": "Solo informativo, no cambia el resultado: chacha20-poly1305@openssh.com",
+            "methods": [
+              "EXAMINE"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "2a2d18cd-5b29-4f36-8919-aad2d1192e65",
+                "type": "inventory-item"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "href": "#275d3127-e40c-4064-8d9b-edd03791ce3e",
+                "description": "Conexión 0 de la captura ssh_ctr_con_sha1_no_conforme.pcap"
+              }
+            ],
+            "collected": "2026-12-23T13:05:50+01:00",
+            "props": [
+              {
+                "name": "tipo",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "ofrecido-no-autorizado"
+              },
+              {
+                "name": "parametro",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "cifrado"
+              }
+            ]
+          },
+          {
+            "uuid": "bcbfd713-4f39-45bf-af47-fe4d25b68b82",
+            "title": "Ofrecido por el cliente y no autorizado: Algoritmo MAC",
+            "description": "Solo informativo, no cambia el resultado: umac-64-etm@openssh.com, umac-128-etm@openssh.com, umac-64@openssh.com, umac-128@openssh.com",
+            "methods": [
+              "EXAMINE"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "2a2d18cd-5b29-4f36-8919-aad2d1192e65",
+                "type": "inventory-item"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "href": "#275d3127-e40c-4064-8d9b-edd03791ce3e",
+                "description": "Conexión 0 de la captura ssh_ctr_con_sha1_no_conforme.pcap"
+              }
+            ],
+            "collected": "2026-12-23T13:05:50+01:00",
+            "props": [
+              {
+                "name": "tipo",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "ofrecido-no-autorizado"
+              },
+              {
+                "name": "parametro",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "mac"
+              }
+            ]
+          }
+        ],
+        "findings": [
+          {
+            "uuid": "90abb854-b0f0-4ba9-8cd8-51212c08c2c7",
+            "title": "Versión del protocolo: CONFORME",
+            "description": "Versión del protocolo: conforme",
+            "target": {
+              "type": "objective-id",
+              "target-id": "ssh-version",
+              "status": {
+                "state": "satisfied",
+                "reason": "pass"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "3db4d222-b786-443d-846f-1776f734acf2"
+              }
+            ],
+            "props": [
+              {
+                "name": "veredicto",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "conforme"
+              },
+              {
+                "name": "esperado",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "mecanismo autorizado (R o L) según Tabla 4-7"
+              }
+            ]
+          },
+          {
+            "uuid": "e7c0c2b2-41f0-40a3-b37d-489a620efb8d",
+            "title": "Intercambio de claves: CONFORME CON AVISO",
+            "description": "mecanismo heredado (L): autorizado, pero no apto para una configuración QR",
+            "target": {
+              "type": "objective-id",
+              "target-id": "ssh-kex",
+              "status": {
+                "state": "satisfied",
+                "reason": "pass"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "54e13826-0c3f-4b3f-bb35-590b8b3d4da7"
+              }
+            ],
+            "props": [
+              {
+                "name": "veredicto",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "conforme-con-aviso"
+              },
+              {
+                "name": "esperado",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "mecanismo autorizado (R o L) según Tabla 4-8"
+              },
+              {
+                "name": "motivo",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "mecanismo heredado (L): autorizado, pero no apto para una configuración QR"
+              }
+            ]
+          },
+          {
+            "uuid": "b6b852a6-31c1-47a7-bf64-a8a09e24f62d",
+            "title": "Algoritmo de clave de host: CONFORME CON AVISO",
+            "description": "mecanismo heredado (L): autorizado, pero no apto para una configuración QR",
+            "target": {
+              "type": "objective-id",
+              "target-id": "ssh-clave_host",
+              "status": {
+                "state": "satisfied",
+                "reason": "pass"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "f87d5eb5-0ad6-45ca-9468-3d81d928ea98"
+              }
+            ],
+            "props": [
+              {
+                "name": "veredicto",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "conforme-con-aviso"
+              },
+              {
+                "name": "esperado",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "mecanismo autorizado (R o L) según Tabla 4-10"
+              },
+              {
+                "name": "motivo",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "mecanismo heredado (L): autorizado, pero no apto para una configuración QR"
+              }
+            ]
+          },
+          {
+            "uuid": "a27e97b5-cd2a-4879-a616-ad84e40947d5",
+            "title": "Algoritmo de cifrado: NO CONFORME",
+            "description": "con este mecanismo la guía exige Algoritmo MAC de categoría R",
+            "target": {
+              "type": "objective-id",
+              "target-id": "ssh-cifrado",
+              "status": {
+                "state": "not-satisfied",
+                "reason": "fail"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "df202c05-857c-4d5d-b241-40e22258623b"
+              }
+            ],
+            "props": [
+              {
+                "name": "veredicto",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "no-conforme"
+              },
+              {
+                "name": "esperado",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "aes128-ctr + Algoritmo MAC de categoría R"
+              },
+              {
+                "name": "motivo",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "con este mecanismo la guía exige Algoritmo MAC de categoría R"
+              }
+            ]
+          },
+          {
+            "uuid": "b6f2ac43-c488-4219-8bb9-bd471b1511b5",
+            "title": "Algoritmo MAC: CONFORME CON AVISO",
+            "description": "mecanismo heredado (L): autorizado, pero no apto para una configuración QR",
+            "target": {
+              "type": "objective-id",
+              "target-id": "ssh-mac",
+              "status": {
+                "state": "satisfied",
+                "reason": "pass"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "9ae47147-d259-46b2-8b66-60517bf4e616"
+              }
+            ],
+            "props": [
+              {
+                "name": "veredicto",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "conforme-con-aviso"
+              },
+              {
+                "name": "esperado",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "mecanismo autorizado (R o L) según Tabla 4-11"
+              },
+              {
+                "name": "motivo",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "mecanismo heredado (L): autorizado, pero no apto para una configuración QR"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "back-matter": {
+      "resources": [
+        {
+          "uuid": "275d3127-e40c-4064-8d9b-edd03791ce3e",
+          "title": "Captura ssh_ctr_con_sha1_no_conforme.pcap",
+          "description": "Captura de tráfico analizada (evidencia)",
+          "rlinks": [
+            {
+              "href": "ssh_ctr_con_sha1_no_conforme.pcap",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "025e3e5b6b8908c224d675f77941525e6c66ad59cbcdf4608b1a7ac462ef969c"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "f6345d5e-f59a-4f5f-9023-bff398cab41b",
+          "title": "Perfil ssh.xml",
+          "description": "Requisitos de CCN-STIC-807 ed. 2026-11, versión 0.1 del perfil",
+          "rlinks": [
+            {
+              "href": "ssh.xml",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "ba938e86e1e13159a7d952958952771c44eaafeaa5ac2d7bef032ccb36781765"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

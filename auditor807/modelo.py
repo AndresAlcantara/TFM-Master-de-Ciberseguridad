@@ -67,6 +67,7 @@ class Hallazgo:
     esperado: str
     veredicto: Veredicto
     detalle: str = ""
+    parametro_id: str = ""  # identificador del parámetro en el perfil (p. ej. "suite")
 
 
 @dataclass

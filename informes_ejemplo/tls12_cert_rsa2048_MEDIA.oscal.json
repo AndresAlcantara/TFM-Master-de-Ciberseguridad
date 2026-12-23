@@ -1,0 +1,615 @@
+{
+  "assessment-results": {
+    "uuid": "6cc64168-c6ac-451a-8d4e-ab4b070de966",
+    "metadata": {
+      "title": "Resultados de auditoría CCN-STIC-807: tls12_cert_rsa2048_no_conforme.pcap",
+      "last-modified": "2026-12-23T13:05:49+01:00",
+      "version": "0.1.0",
+      "oscal-version": "1.1.2",
+      "props": [
+        {
+          "name": "herramienta",
+          "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+          "value": "Auditor CCN-STIC-807 v0.1.0"
+        }
+      ]
+    },
+    "import-ap": {
+      "href": "#f23a5ac2-8e27-4cd3-9011-f5982faddaa1",
+      "remarks": "No se dispone de un plan de evaluación en OSCAL: se referencia el perfil con los requisitos aplicados."
+    },
+    "results": [
+      {
+        "uuid": "95ad3caa-525b-459b-822a-0742fa913fc4",
+        "title": "Auditoría TLS de tls12_cert_rsa2048_no_conforme.pcap según CCN-STIC-807",
+        "description": "Comparación de los parámetros criptográficos negociados en 1 conexión TLS con el perfil tls.xml, para un sistema de categoría MEDIA del ENS, evaluado a 23/12/2026. Resultado global: NO CONFORME.",
+        "start": "2026-12-23T13:05:49+01:00",
+        "end": "2026-12-23T13:05:49+01:00",
+        "props": [
+          {
+            "name": "protocolo",
+            "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+            "value": "tls"
+          },
+          {
+            "name": "categoria-ens",
+            "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+            "value": "MEDIA"
+          },
+          {
+            "name": "fecha-evaluacion",
+            "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+            "value": "2026-12-23"
+          },
+          {
+            "name": "resultado-global",
+            "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+            "value": "no-conforme"
+          },
+          {
+            "name": "conexiones",
+            "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+            "value": "1"
+          }
+        ],
+        "local-definitions": {
+          "inventory-items": [
+            {
+              "uuid": "df8ca9aa-693c-4c47-9659-384c6f25ca49",
+              "description": "Servidor TLS 10.0.0.2:443 (conexión 0 de la captura)",
+              "props": [
+                {
+                  "name": "conexion",
+                  "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                  "value": "0"
+                },
+                {
+                  "name": "cliente",
+                  "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                  "value": "10.0.0.1:50000"
+                },
+                {
+                  "name": "servidor",
+                  "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                  "value": "10.0.0.2:443"
+                },
+                {
+                  "name": "nombre-servidor",
+                  "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                  "value": "servidor.test"
+                },
+                {
+                  "name": "veredicto-conexion",
+                  "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                  "value": "no-conforme"
+                }
+              ]
+            }
+          ]
+        },
+        "reviewed-controls": {
+          "description": "Requisitos del perfil tls.xml (CCN-STIC-807 ed. 2026-11) aplicables a lo negociado",
+          "control-selections": [
+            {
+              "include-all": {}
+            }
+          ]
+        },
+        "observations": [
+          {
+            "uuid": "b31b803a-c0d0-4bea-b7b6-4c65d914f031",
+            "title": "Versión del protocolo",
+            "description": "Versión del protocolo: TLS 1.2 (0x0303)",
+            "methods": [
+              "EXAMINE"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "df8ca9aa-693c-4c47-9659-384c6f25ca49",
+                "type": "inventory-item"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "href": "#a544d125-e04d-4bf1-876b-e28c8421eda0",
+                "description": "Conexión 0 de la captura tls12_cert_rsa2048_no_conforme.pcap"
+              }
+            ],
+            "collected": "2026-12-23T13:05:49+01:00",
+            "props": [
+              {
+                "name": "parametro",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "version"
+              },
+              {
+                "name": "obtenido",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "TLS 1.2 (0x0303)"
+              }
+            ]
+          },
+          {
+            "uuid": "1238fdd8-9545-4d17-992b-2723e6835e9e",
+            "title": "Cipher suite",
+            "description": "Cipher suite: TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (0xC030)",
+            "methods": [
+              "EXAMINE"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "df8ca9aa-693c-4c47-9659-384c6f25ca49",
+                "type": "inventory-item"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "href": "#a544d125-e04d-4bf1-876b-e28c8421eda0",
+                "description": "Conexión 0 de la captura tls12_cert_rsa2048_no_conforme.pcap"
+              }
+            ],
+            "collected": "2026-12-23T13:05:49+01:00",
+            "props": [
+              {
+                "name": "parametro",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "suite"
+              },
+              {
+                "name": "obtenido",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (0xC030)"
+              }
+            ]
+          },
+          {
+            "uuid": "518dd680-355d-44ce-9fee-95a4c3a4c77a",
+            "title": "Grupo DH / curva elíptica",
+            "description": "Grupo DH / curva elíptica: secp384r1 (0x0018)",
+            "methods": [
+              "EXAMINE"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "df8ca9aa-693c-4c47-9659-384c6f25ca49",
+                "type": "inventory-item"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "href": "#a544d125-e04d-4bf1-876b-e28c8421eda0",
+                "description": "Conexión 0 de la captura tls12_cert_rsa2048_no_conforme.pcap"
+              }
+            ],
+            "collected": "2026-12-23T13:05:49+01:00",
+            "props": [
+              {
+                "name": "parametro",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "grupo"
+              },
+              {
+                "name": "obtenido",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "secp384r1 (0x0018)"
+              }
+            ]
+          },
+          {
+            "uuid": "09b2f633-fcfd-4a51-8d28-f54d38fbe8fc",
+            "title": "Algoritmo de firma (ServerKeyExchange)",
+            "description": "Algoritmo de firma (ServerKeyExchange): rsa_pss_rsae_sha256 (0x0804)",
+            "methods": [
+              "EXAMINE"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "df8ca9aa-693c-4c47-9659-384c6f25ca49",
+                "type": "inventory-item"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "href": "#a544d125-e04d-4bf1-876b-e28c8421eda0",
+                "description": "Conexión 0 de la captura tls12_cert_rsa2048_no_conforme.pcap"
+              }
+            ],
+            "collected": "2026-12-23T13:05:49+01:00",
+            "props": [
+              {
+                "name": "parametro",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "firma"
+              },
+              {
+                "name": "obtenido",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "rsa_pss_rsae_sha256 (0x0804)"
+              }
+            ]
+          },
+          {
+            "uuid": "186667d6-1b0a-4a7e-a619-24a85a346e4a",
+            "title": "Clave pública del certificado del servidor",
+            "description": "Clave pública del certificado del servidor: RSA con módulo de 2048 bits",
+            "methods": [
+              "EXAMINE"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "df8ca9aa-693c-4c47-9659-384c6f25ca49",
+                "type": "inventory-item"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "href": "#a544d125-e04d-4bf1-876b-e28c8421eda0",
+                "description": "Conexión 0 de la captura tls12_cert_rsa2048_no_conforme.pcap"
+              }
+            ],
+            "collected": "2026-12-23T13:05:49+01:00",
+            "props": [
+              {
+                "name": "parametro",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "clave_certificado"
+              },
+              {
+                "name": "obtenido",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "RSA con módulo de 2048 bits"
+              }
+            ]
+          },
+          {
+            "uuid": "2a83ed18-8eb1-4c9b-aee8-192bdc21aabf",
+            "title": "Algoritmo de firma del certificado",
+            "description": "Algoritmo de firma del certificado: sha256WithRSAEncryption (1.2.840.113549.1.1.11)",
+            "methods": [
+              "EXAMINE"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "df8ca9aa-693c-4c47-9659-384c6f25ca49",
+                "type": "inventory-item"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "href": "#a544d125-e04d-4bf1-876b-e28c8421eda0",
+                "description": "Conexión 0 de la captura tls12_cert_rsa2048_no_conforme.pcap"
+              }
+            ],
+            "collected": "2026-12-23T13:05:49+01:00",
+            "props": [
+              {
+                "name": "parametro",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "firma_certificado"
+              },
+              {
+                "name": "obtenido",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "sha256WithRSAEncryption (1.2.840.113549.1.1.11)"
+              }
+            ]
+          },
+          {
+            "uuid": "ecd8f9d7-c937-4450-8591-48029f625122",
+            "title": "Ofrecido por el cliente y no autorizado: Cipher suite",
+            "description": "Solo informativo, no cambia el resultado: 0xC024, 0xC028, 0x006B, 0xC023, 0xC027, 0x0067, 0xC00A, 0xC014, 0x0039, 0xC009, 0xC013, 0x0033, 0x003D, 0x003C, 0x0035, 0x002F",
+            "methods": [
+              "EXAMINE"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "df8ca9aa-693c-4c47-9659-384c6f25ca49",
+                "type": "inventory-item"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "href": "#a544d125-e04d-4bf1-876b-e28c8421eda0",
+                "description": "Conexión 0 de la captura tls12_cert_rsa2048_no_conforme.pcap"
+              }
+            ],
+            "collected": "2026-12-23T13:05:49+01:00",
+            "props": [
+              {
+                "name": "tipo",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "ofrecido-no-autorizado"
+              },
+              {
+                "name": "parametro",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "suite"
+              }
+            ]
+          },
+          {
+            "uuid": "d349633a-ba0b-4633-b86a-f82b8ca2c7f1",
+            "title": "Ofrecido por el cliente y no autorizado: Algoritmo de firma (ServerKeyExchange)",
+            "description": "Solo informativo, no cambia el resultado: 0x0807, 0x0808, 0x0809, 0x080A, 0x080B, 0x0303, 0x0301, 0x0302",
+            "methods": [
+              "EXAMINE"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "df8ca9aa-693c-4c47-9659-384c6f25ca49",
+                "type": "inventory-item"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "href": "#a544d125-e04d-4bf1-876b-e28c8421eda0",
+                "description": "Conexión 0 de la captura tls12_cert_rsa2048_no_conforme.pcap"
+              }
+            ],
+            "collected": "2026-12-23T13:05:49+01:00",
+            "props": [
+              {
+                "name": "tipo",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "ofrecido-no-autorizado"
+              },
+              {
+                "name": "parametro",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "firma"
+              }
+            ]
+          }
+        ],
+        "findings": [
+          {
+            "uuid": "58f9666c-c2fe-453f-a3aa-096a7d2291c9",
+            "title": "Versión del protocolo: CONFORME CON AVISO",
+            "description": "mecanismo heredado (L): autorizado, pero no apto para una configuración QR",
+            "target": {
+              "type": "objective-id",
+              "target-id": "tls-version",
+              "status": {
+                "state": "satisfied",
+                "reason": "pass"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "b31b803a-c0d0-4bea-b7b6-4c65d914f031"
+              }
+            ],
+            "props": [
+              {
+                "name": "veredicto",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "conforme-con-aviso"
+              },
+              {
+                "name": "esperado",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "mecanismo autorizado (R o L) según Tabla 4-1"
+              },
+              {
+                "name": "motivo",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "mecanismo heredado (L): autorizado, pero no apto para una configuración QR"
+              }
+            ]
+          },
+          {
+            "uuid": "873121d2-dbca-4f9c-8bdb-86cd2b67ad12",
+            "title": "Cipher suite: CONFORME CON AVISO",
+            "description": "mecanismo heredado (L): autorizado, pero no apto para una configuración QR",
+            "target": {
+              "type": "objective-id",
+              "target-id": "tls-suite",
+              "status": {
+                "state": "satisfied",
+                "reason": "pass"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "1238fdd8-9545-4d17-992b-2723e6835e9e"
+              }
+            ],
+            "props": [
+              {
+                "name": "veredicto",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "conforme-con-aviso"
+              },
+              {
+                "name": "esperado",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "mecanismo autorizado (R o L) según Tablas 4-2 y 6-1"
+              },
+              {
+                "name": "motivo",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "mecanismo heredado (L): autorizado, pero no apto para una configuración QR"
+              }
+            ]
+          },
+          {
+            "uuid": "9e5b798d-bd67-4857-92ea-f40bf3af3d43",
+            "title": "Grupo DH / curva elíptica: CONFORME CON AVISO",
+            "description": "mecanismo heredado (L): autorizado, pero no apto para una configuración QR",
+            "target": {
+              "type": "objective-id",
+              "target-id": "tls-grupo",
+              "status": {
+                "state": "satisfied",
+                "reason": "pass"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "518dd680-355d-44ce-9fee-95a4c3a4c77a"
+              }
+            ],
+            "props": [
+              {
+                "name": "veredicto",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "conforme-con-aviso"
+              },
+              {
+                "name": "esperado",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "mecanismo autorizado (R o L) según Tabla 4-3"
+              },
+              {
+                "name": "motivo",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "mecanismo heredado (L): autorizado, pero no apto para una configuración QR"
+              }
+            ]
+          },
+          {
+            "uuid": "9f1a037c-e747-4f2b-a405-178e270fb056",
+            "title": "Algoritmo de firma (ServerKeyExchange): CONFORME CON AVISO",
+            "description": "mecanismo heredado (L): autorizado, pero no apto para una configuración QR",
+            "target": {
+              "type": "objective-id",
+              "target-id": "tls-firma",
+              "status": {
+                "state": "satisfied",
+                "reason": "pass"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "09b2f633-fcfd-4a51-8d28-f54d38fbe8fc"
+              }
+            ],
+            "props": [
+              {
+                "name": "veredicto",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "conforme-con-aviso"
+              },
+              {
+                "name": "esperado",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "mecanismo autorizado (R o L) según Tabla 4-4"
+              },
+              {
+                "name": "motivo",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "mecanismo heredado (L): autorizado, pero no apto para una configuración QR"
+              }
+            ]
+          },
+          {
+            "uuid": "1222e807-3946-411d-8404-377273994930",
+            "title": "Clave pública del certificado del servidor: NO CONFORME",
+            "description": "módulo de 2048 bits, inferior al mínimo",
+            "target": {
+              "type": "objective-id",
+              "target-id": "tls-clave_certificado",
+              "status": {
+                "state": "not-satisfied",
+                "reason": "fail"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "186667d6-1b0a-4a7e-a619-24a85a346e4a"
+              }
+            ],
+            "props": [
+              {
+                "name": "veredicto",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "no-conforme"
+              },
+              {
+                "name": "esperado",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "RSA con módulo de al menos 3072 bits"
+              },
+              {
+                "name": "motivo",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "módulo de 2048 bits, inferior al mínimo"
+              }
+            ]
+          },
+          {
+            "uuid": "854693ad-f311-4a78-a07f-00734e03f6c8",
+            "title": "Algoritmo de firma del certificado: CONFORME CON AVISO",
+            "description": "mecanismo heredado (L): autorizado, pero no apto para una configuración QR",
+            "target": {
+              "type": "objective-id",
+              "target-id": "tls-firma_certificado",
+              "status": {
+                "state": "satisfied",
+                "reason": "pass"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "2a83ed18-8eb1-4c9b-aee8-192bdc21aabf"
+              }
+            ],
+            "props": [
+              {
+                "name": "veredicto",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "conforme-con-aviso"
+              },
+              {
+                "name": "esperado",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "mecanismo autorizado (R o L) según Tablas 3-5 y 3-9"
+              },
+              {
+                "name": "motivo",
+                "ns": "https://github.com/AndresAlcantara/TFM-Master-de-Ciberseguridad/ns/oscal",
+                "value": "mecanismo heredado (L): autorizado, pero no apto para una configuración QR"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "back-matter": {
+      "resources": [
+        {
+          "uuid": "a544d125-e04d-4bf1-876b-e28c8421eda0",
+          "title": "Captura tls12_cert_rsa2048_no_conforme.pcap",
+          "description": "Captura de tráfico analizada (evidencia)",
+          "rlinks": [
+            {
+              "href": "tls12_cert_rsa2048_no_conforme.pcap",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "feb52f95c6faba309f3b393625cd3fdd3f181071c612913944feca944ab75948"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "f23a5ac2-8e27-4cd3-9011-f5982faddaa1",
+          "title": "Perfil tls.xml",
+          "description": "Requisitos de CCN-STIC-807 ed. 2026-11, versión 0.1 del perfil",
+          "rlinks": [
+            {
+              "href": "tls.xml",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "7464019e50877231706b1a39a86534113ed56bf7b44b0d2be0d1b258c8e028e1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

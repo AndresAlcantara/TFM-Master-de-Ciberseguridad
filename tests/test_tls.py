@@ -253,11 +253,12 @@ class PruebaInforme(unittest.TestCase):
         self.addCleanup(Path(f.name).unlink)
         texto = informe.generar(resultados, perfil, f.name, "tls", "MEDIA", ANTES_LIMITE)
         self.assertIn("Fecha de realización", texto)
-        self.assertIn("RESULTADO GLOBAL     : NO CONFORME", texto)
+        self.assertIn("RESULTADO GLOBAL: NO CONFORME", texto)
         self.assertIn("Esperado:", texto)
         self.assertIn("Obtenido: 0x0035", texto)
         self.assertNotIn("\nRESULTADO GLOBAL: CONFORME", texto)  # SNI saneado
         self.assertIn("\\x0d\\x0a", texto)
+        self.assertTrue(all(len(l) <= informe.ANCHO for l in texto.splitlines()))
 
     def test_informe_sin_trafico(self):
         perfil = cargar_perfil(PERFIL_TLS)

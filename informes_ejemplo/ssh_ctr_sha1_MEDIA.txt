@@ -1,42 +1,67 @@
-==============================================================================
-INFORME DE AUDITORÍA DE TRÁFICO DE RED - CCN-STIC-807
-==============================================================================
-Fecha de realización : 21/12/2026 18:17:38 +0100
-Captura              : ssh_ctr_con_sha1_no_conforme.pcap
-SHA-256 de la captura: 025e3e5b6b8908c224d675f77941525e6c66ad59cbcdf4608b1a7ac462ef969c
-Protocolo analizado  : SSH
-Perfil               : ssh.xml (v0.1, CCN-STIC-807 ed. 2026-11)
-Categoría ENS        : MEDIA
-Fecha de evaluación  : 21/12/2026
+========================================================================================
+                 INFORME DE AUDITORÍA DE TRÁFICO DE RED · CCN-STIC-807
+========================================================================================
 
-------------------------------------------------------------------------------
+  RESULTADO GLOBAL: NO CONFORME
+  1 conexión SSH · categoría MEDIA · evaluado a 23/12/2026
+
+DATOS DE LA AUDITORÍA
+----------------------------------------------------------------------------------------
+  Fecha de realización  23/12/2026 13:05:50 +0100
+  Captura               ssh_ctr_con_sha1_no_conforme.pcap
+  SHA-256 de la captura 025e3e5b6b8908c224d675f77941525e6c66ad59cbcdf4608b1a7ac462ef969c
+  Protocolo analizado   SSH
+  Perfil                ssh.xml (v0.1, CCN-STIC-807 ed. 2026-11)
+  Categoría ENS         MEDIA
+  Fecha de evaluación   23/12/2026
+
 RESUMEN
-------------------------------------------------------------------------------
-Conexiones analizadas: 1
-  CONFORME            : 0
-  CONFORME CON AVISO  : 0
-  INDETERMINADO       : 0
-  NO CONFORME         : 1
-RESULTADO GLOBAL     : NO CONFORME
+----------------------------------------------------------------------------------------
+  Conforme              0
+  Conforme con aviso    0
+  Indeterminado         0
+  No conforme           1
 
-------------------------------------------------------------------------------
-Conexión 0: 10.0.0.1:50000 -> 10.0.0.2:22  [Banner: SSH-2.0-ServidorPrueba_1.0]
-Resultado: NO CONFORME
-  [OK]    Versión del protocolo: SSHv2 (2.0)
+  #    Cliente                 Servidor                Resultado
+  0    10.0.0.1:50000          10.0.0.2:22             NO CONFORME
+
+CONEXIÓN 0 · NO CONFORME
+----------------------------------------------------------------------------------------
+  10.0.0.1:50000 -> 10.0.0.2:22   Banner: SSH-2.0-ServidorPrueba_1.0
+
+  [ OK  ] Versión del protocolo: SSHv2 (2.0)
   [AVISO] Intercambio de claves: ecdh-sha2-nistp256
-          Motivo  : mecanismo heredado (L): autorizado, pero no apto para una configuración QR
   [AVISO] Algoritmo de clave de host: ecdsa-sha2-nistp256
-          Motivo  : mecanismo heredado (L): autorizado, pero no apto para una configuración QR
-  [ERROR] Algoritmo de cifrado: aes128-ctr + hmac-sha1
-          Esperado: aes128-ctr + Algoritmo MAC de categoría R
+  [ERROR] Algoritmo de cifrado
           Obtenido: aes128-ctr + hmac-sha1
-          Motivo  : con este mecanismo la guía exige Algoritmo MAC de categoría R
+          Esperado: aes128-ctr + Algoritmo MAC de categoría R
+          Motivo:   con este mecanismo la guía exige Algoritmo MAC de categoría R
   [AVISO] Algoritmo MAC: hmac-sha1
-          Motivo  : mecanismo heredado (L): autorizado, pero no apto para una configuración QR
-  Información: el cliente ofrece mecanismos no autorizados (no negociados):
-    - kex: sntrup761x25519-sha512, sntrup761x25519-sha512@openssh.com, curve25519-sha256, curve25519-sha256@libssh.org, diffie-hellman-group14-sha256
-    - clave_host: ssh-ed25519-cert-v01@openssh.com, ecdsa-sha2-nistp256-cert-v01@openssh.com, ecdsa-sha2-nistp384-cert-v01@openssh.com, ecdsa-sha2-nistp521-cert-v01@openssh.com, sk-ssh-ed25519-cert-v01@openssh.com, sk-ecdsa-sha2-nistp256-cert-v01@openssh.com, rsa-sha2-512-cert-v01@openssh.com, rsa-sha2-256-cert-v01@openssh.com, ssh-ed25519, sk-ssh-ed25519@openssh.com, sk-ecdsa-sha2-nistp256@openssh.com, rsa-sha2...
-    - cifrado: chacha20-poly1305@openssh.com
-    - mac: umac-64-etm@openssh.com, umac-128-etm@openssh.com, umac-64@openssh.com, umac-128@openssh.com
-==============================================================================
-Fin del informe
+
+  Ofrecido por el cliente y no autorizado (solo informativo, no cambia el resultado):
+    - Intercambio de claves: sntrup761x25519-sha512, sntrup761x25519-sha512@openssh.com,
+      curve25519-sha256, curve25519-sha256@libssh.org, diffie-hellman-group14-sha256
+    - Algoritmo de clave de host: ssh-ed25519-cert-v01@openssh.com,
+      ecdsa-sha2-nistp256-cert-v01@openssh.com,
+      ecdsa-sha2-nistp384-cert-v01@openssh.com,
+      ecdsa-sha2-nistp521-cert-v01@openssh.com, sk-ssh-ed25519-cert-v01@openssh.com,
+      sk-ecdsa-sha2-nistp256-cert-v01@openssh.com, rsa-sha2-512-cert-v01@openssh.com,
+      rsa-sha2-256-cert-v01@openssh.com, ssh-ed25519, sk-ssh-ed25519@openssh.com,
+      sk-ecdsa-sha2-nistp256@openssh.com, rsa-sha2-512, rsa-sha2-256
+    - Algoritmo de cifrado: chacha20-poly1305@openssh.com
+    - Algoritmo MAC: umac-64-etm@openssh.com, umac-128-etm@openssh.com,
+      umac-64@openssh.com, umac-128@openssh.com
+
+LEYENDA
+----------------------------------------------------------------------------------------
+  [ OK  ] Conforme: mecanismo recomendado (R).
+  [AVISO] Conforme con aviso: mecanismo heredado (L), autorizado pero no apto para una
+          configuración resistente a la computación cuántica (QR).
+  [  ?  ] Indeterminado: la captura no permite comprobarlo.
+  [ERROR] No conforme: mecanismo no autorizado o condición de la guía incumplida.
+
+  El resultado de cada conexión es el peor de sus parámetros, y el global, el peor de
+  las conexiones.
+
+========================================================================================
+Fin del informe · Auditor CCN-STIC-807 v0.1.0
