@@ -13,6 +13,7 @@
       "X25519MLKEM768"
     ],
     "certificado": "ec",
+    "grupo_dh": null,
     "esperado": {
       "MEDIA": "CONFORME",
       "ALTA": "CONFORME"
@@ -30,6 +31,7 @@
       "X25519"
     ],
     "certificado": "ec",
+    "grupo_dh": null,
     "esperado": {
       "MEDIA": "CONFORME CON AVISO",
       "ALTA": "CONFORME CON AVISO"
@@ -47,6 +49,7 @@
       "-tls1_2"
     ],
     "certificado": "ec",
+    "grupo_dh": null,
     "esperado": {
       "MEDIA": "CONFORME CON AVISO",
       "ALTA": "CONFORME CON AVISO"
@@ -64,8 +67,83 @@
       "-tls1_2"
     ],
     "certificado": "rsa",
+    "grupo_dh": null,
     "esperado": {
       "MEDIA": "CONFORME CON AVISO",
+      "ALTA": "NO CONFORME"
+    }
+  },
+  "tls12_cert_rsa2048_no_conforme": {
+    "servidor": [
+      "-tls1_2",
+      "-cipher",
+      "ECDHE-RSA-AES256-GCM-SHA384",
+      "-groups",
+      "P-384"
+    ],
+    "cliente": [
+      "-tls1_2"
+    ],
+    "certificado": "rsa2048",
+    "grupo_dh": null,
+    "esperado": {
+      "MEDIA": "NO CONFORME",
+      "ALTA": "NO CONFORME"
+    }
+  },
+  "tls12_cert_sha1_no_conforme": {
+    "servidor": [
+      "-tls1_2",
+      "-cipher",
+      "ECDHE-RSA-AES256-GCM-SHA384:@SECLEVEL=0",
+      "-groups",
+      "P-384"
+    ],
+    "cliente": [
+      "-tls1_2",
+      "-cipher",
+      "DEFAULT:@SECLEVEL=0"
+    ],
+    "certificado": "rsa_sha1",
+    "grupo_dh": null,
+    "esperado": {
+      "MEDIA": "NO CONFORME",
+      "ALTA": "NO CONFORME"
+    }
+  },
+  "tls12_dhe_ffdhe3072_heredado": {
+    "servidor": [
+      "-tls1_2",
+      "-cipher",
+      "DHE-RSA-AES256-GCM-SHA384"
+    ],
+    "cliente": [
+      "-tls1_2",
+      "-cipher",
+      "DHE-RSA-AES256-GCM-SHA384"
+    ],
+    "certificado": "rsa",
+    "grupo_dh": "ffdhe3072",
+    "esperado": {
+      "MEDIA": "CONFORME CON AVISO",
+      "ALTA": "NO CONFORME"
+    }
+  },
+  "tls12_dhe_ffdhe2048_no_conforme": {
+    "servidor": [
+      "-tls1_2",
+      "-cipher",
+      "DHE-RSA-AES256-GCM-SHA384"
+    ],
+    "cliente": [
+      "-tls1_2",
+      "-cipher",
+      "DHE-RSA-AES256-GCM-SHA384"
+    ],
+    "certificado": "rsa",
+    "grupo_dh": "ffdhe2048",
+    "esperado": {
+      "MEDIA": "NO CONFORME",
       "ALTA": "NO CONFORME"
     }
   },
@@ -81,6 +159,7 @@
       "AES256-SHA"
     ],
     "certificado": "rsa",
+    "grupo_dh": null,
     "esperado": {
       "MEDIA": "NO CONFORME",
       "ALTA": "NO CONFORME"
@@ -98,6 +177,7 @@
       "DEFAULT:@SECLEVEL=0"
     ],
     "certificado": "rsa",
+    "grupo_dh": null,
     "esperado": {
       "MEDIA": "NO CONFORME",
       "ALTA": "NO CONFORME"
@@ -111,6 +191,7 @@
       "-tls1_3"
     ],
     "certificado": "rsa",
+    "grupo_dh": null,
     "esperado": {
       "MEDIA": "INDETERMINADO",
       "ALTA": "INDETERMINADO"

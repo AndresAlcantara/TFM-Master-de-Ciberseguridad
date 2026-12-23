@@ -57,9 +57,13 @@
       <mecanismo valor="0x00A3" nombre="TLS_DHE_DSS_WITH_AES_256_GCM_SHA384" categoria="L" admite-alta="false"/>
     </parametro>
 
+    <!-- Con DHE el servidor envía el primo, no el nombre: la herramienta lo identifica
+         comparándolo con los grupos estándar. Solo se admiten los de la tabla; un grupo
+         MODP o uno propio, aunque tenga 3072 bits, no figura en ella. -->
     <parametro id="grupo" nombre="Grupo DH / curva elíptica" referencia="Tabla 4-3">
       <mecanismo valor="0x0101" nombre="ffdhe3072" categoria="L"/>
       <mecanismo valor="0x0102" nombre="ffdhe4096" categoria="L"/>
+      <mecanismo valor="0x0100" nombre="ffdhe2048" categoria="NA"/>
       <mecanismo valor="0x0017" nombre="secp256r1" categoria="L"/>
       <mecanismo valor="0x0018" nombre="secp384r1" categoria="L"/>
       <mecanismo valor="0x0019" nombre="secp521r1" categoria="L"/>
@@ -83,6 +87,45 @@
       <mecanismo valor="0x0402" nombre="dsa_sha256" categoria="L"/>
       <mecanismo valor="0x0502" nombre="dsa_sha384" categoria="L"/>
       <mecanismo valor="0x0602" nombre="dsa_sha512" categoria="L"/>
+    </parametro>
+
+    <!-- Certificado del servidor: en TLS 1.2 viaja en claro (en TLS 1.3 va cifrado).
+         Clave: RSA y DSA con al menos 3072 bits (Tablas 3-6 y 3-9; la Tabla 3-2 fija
+         n >= 3000 para la primitiva, pero los esquemas de firma y cifrado RSA piden 3072)
+         y curvas de la Tabla 3-4. Los valores de curva son "ec:" seguido de su OID. -->
+    <parametro id="clave_certificado" nombre="Clave pública del certificado del servidor"
+               referencia="Tablas 3-4, 3-6 y 3-9">
+      <mecanismo valor="rsa" nombre="RSA" categoria="L" modulo-minimo="3072"/>
+      <mecanismo valor="dsa" nombre="DSA" categoria="L" modulo-minimo="3072"/>
+      <mecanismo valor="ec:1.2.840.10045.3.1.7" nombre="ECDSA secp256r1 (P-256)" categoria="L"/>
+      <mecanismo valor="ec:1.3.132.0.34" nombre="ECDSA secp384r1 (P-384)" categoria="L"/>
+      <mecanismo valor="ec:1.3.132.0.35" nombre="ECDSA secp521r1 (P-521)" categoria="L"/>
+      <mecanismo valor="ec:1.3.36.3.3.2.8.1.1.7" nombre="ECDSA brainpoolP256r1" categoria="L"/>
+      <mecanismo valor="ec:1.3.36.3.3.2.8.1.1.11" nombre="ECDSA brainpoolP384r1" categoria="L"/>
+      <mecanismo valor="ec:1.3.36.3.3.2.8.1.1.13" nombre="ECDSA brainpoolP512r1" categoria="L"/>
+      <mecanismo valor="ed25519" nombre="Ed25519" categoria="L"/>
+      <mecanismo valor="ed448" nombre="Ed448" categoria="L"/>
+      <mecanismo valor="ec:explicita" nombre="Curva con parámetros explícitos" categoria="NA"/>
+    </parametro>
+
+    <!-- Firma del certificado: esquemas de la Tabla 3-9 con funciones SHA-2 de al menos
+         128 bits de seguridad (Tabla 3-5). SHA-1 y MD5 no están autorizadas. -->
+    <parametro id="firma_certificado" nombre="Algoritmo de firma del certificado"
+               referencia="Tablas 3-5 y 3-9">
+      <mecanismo valor="1.2.840.113549.1.1.11" nombre="sha256WithRSAEncryption" categoria="L"/>
+      <mecanismo valor="1.2.840.113549.1.1.12" nombre="sha384WithRSAEncryption" categoria="L"/>
+      <mecanismo valor="1.2.840.113549.1.1.13" nombre="sha512WithRSAEncryption" categoria="L"/>
+      <mecanismo valor="1.2.840.113549.1.1.10" nombre="RSASSA-PSS" categoria="L"/>
+      <mecanismo valor="1.2.840.10045.4.3.2" nombre="ecdsa-with-SHA256" categoria="L"/>
+      <mecanismo valor="1.2.840.10045.4.3.3" nombre="ecdsa-with-SHA384" categoria="L"/>
+      <mecanismo valor="1.2.840.10045.4.3.4" nombre="ecdsa-with-SHA512" categoria="L"/>
+      <mecanismo valor="2.16.840.1.101.3.4.3.2" nombre="dsa-with-SHA256" categoria="L"/>
+      <mecanismo valor="1.3.101.112" nombre="Ed25519" categoria="L"/>
+      <mecanismo valor="1.3.101.113" nombre="Ed448" categoria="L"/>
+      <mecanismo valor="1.2.840.113549.1.1.5" nombre="sha1WithRSAEncryption" categoria="NA"/>
+      <mecanismo valor="1.2.840.113549.1.1.4" nombre="md5WithRSAEncryption" categoria="NA"/>
+      <mecanismo valor="1.2.840.10045.4.1" nombre="ecdsa-with-SHA1" categoria="NA"/>
+      <mecanismo valor="1.2.840.10040.4.3" nombre="dsa-with-SHA1" categoria="NA"/>
     </parametro>
   </ambito>
 

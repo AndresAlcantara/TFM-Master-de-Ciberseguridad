@@ -49,6 +49,32 @@ ESCENARIOS: dict[str, dict] = {
         "cert": "rsa",
         "esperado": {"MEDIA": "CONFORME CON AVISO", "ALTA": "NO CONFORME"},
     },
+    "tls12_cert_rsa2048_no_conforme": {
+        "servidor": ["-tls1_2", "-cipher", "ECDHE-RSA-AES256-GCM-SHA384", "-groups", "P-384"],
+        "cliente": ["-tls1_2"],
+        "cert": "rsa2048",
+        "esperado": {"MEDIA": "NO CONFORME", "ALTA": "NO CONFORME"},
+    },
+    "tls12_cert_sha1_no_conforme": {
+        "servidor": ["-tls1_2", "-cipher", "ECDHE-RSA-AES256-GCM-SHA384:@SECLEVEL=0", "-groups", "P-384"],
+        "cliente": ["-tls1_2", "-cipher", "DEFAULT:@SECLEVEL=0"],
+        "cert": "rsa_sha1",
+        "esperado": {"MEDIA": "NO CONFORME", "ALTA": "NO CONFORME"},
+    },
+    "tls12_dhe_ffdhe3072_heredado": {
+        "servidor": ["-tls1_2", "-cipher", "DHE-RSA-AES256-GCM-SHA384"],
+        "cliente": ["-tls1_2", "-cipher", "DHE-RSA-AES256-GCM-SHA384"],
+        "cert": "rsa",
+        "dh": "ffdhe3072",
+        "esperado": {"MEDIA": "CONFORME CON AVISO", "ALTA": "NO CONFORME"},
+    },
+    "tls12_dhe_ffdhe2048_no_conforme": {
+        "servidor": ["-tls1_2", "-cipher", "DHE-RSA-AES256-GCM-SHA384"],
+        "cliente": ["-tls1_2", "-cipher", "DHE-RSA-AES256-GCM-SHA384"],
+        "cert": "rsa",
+        "dh": "ffdhe2048",
+        "esperado": {"MEDIA": "NO CONFORME", "ALTA": "NO CONFORME"},
+    },
     "tls12_aes_cbc_sha_no_conforme": {
         "servidor": ["-tls1_2", "-cipher", "AES256-SHA"],
         "cliente": ["-tls1_2", "-cipher", "AES256-SHA"],
@@ -114,8 +140,12 @@ def rele(escucha: socket.socket, puerto_destino: int, eventos: list, listo: thre
 
 # --------------------------------------------------------------------------- openssl
 def crear_certificados(openssl: str, carpeta: Path) -> dict[str, tuple[Path, Path]]:
+    """Certificados autofirmados. RSA de 3072 bits para cumplir la guía; los demás, para los casos
+    no conformes (clave RSA de 2048 bits y firma con SHA-1)."""
     certs = {}
-    for tipo, clave in (("rsa", ["-newkey", "rsa:2048"]),
+    for tipo, clave in (("rsa", ["-newkey", "rsa:3072", "-sha256"]),
+                        ("rsa2048", ["-newkey", "rsa:2048", "-sha256"]),
+                        ("rsa_sha1", ["-newkey", "rsa:3072", "-sha1"]),
                         ("ec", ["-newkey", "ec", "-pkeyopt", "ec_paramgen_curve:P-256"])):
         cert, key = carpeta / f"{tipo}.crt", carpeta / f"{tipo}.key"
         subprocess.run([openssl, "req", "-x509", *clave, "-nodes", "-days", "30",
@@ -125,12 +155,24 @@ def crear_certificados(openssl: str, carpeta: Path) -> dict[str, tuple[Path, Pat
     return certs
 
 
-def ejecutar_escenario(openssl: str, nombre: str, esc: dict, certs, salida: Path) -> bool:
+def crear_grupos_dh(openssl: str, carpeta: Path) -> dict[str, Path]:
+    """Parámetros DHE estándar para `s_server -dhparam`."""
+    grupos = {}
+    for nombre in ("ffdhe2048", "ffdhe3072"):
+        ruta = carpeta / f"{nombre}.pem"
+        subprocess.run([openssl, "genpkey", "-genparam", "-algorithm", "DH", "-pkeyopt", f"group:{nombre}",
+                        "-out", str(ruta)], check=True, capture_output=True)
+        grupos[nombre] = ruta
+    return grupos
+
+
+def ejecutar_escenario(openssl: str, nombre: str, esc: dict, certs, grupos, salida: Path) -> bool:
     puerto_srv, puerto_rele = _puerto_libre(), _puerto_libre()
     cert, key = certs[esc["cert"]]
+    dh = ["-dhparam", str(grupos[esc["dh"]])] if esc.get("dh") else []
     srv = subprocess.Popen(
         [openssl, "s_server", "-accept", f"127.0.0.1:{puerto_srv}", "-cert", str(cert), "-key", str(key),
-         "-naccept", "1", "-quiet", *esc["servidor"]],
+         "-naccept", "1", "-quiet", *dh, *esc["servidor"]],
         # En Windows, openssl se bloquea si stdin es una tubería: se usa DEVNULL.
         stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
     )
@@ -172,12 +214,14 @@ def main() -> int:
     esperados = {}
     with tempfile.TemporaryDirectory() as tmp:
         certs = crear_certificados(args.openssl, Path(tmp))
+        grupos = crear_grupos_dh(args.openssl, Path(tmp))
         for nombre, esc in ESCENARIOS.items():
-            ok = ejecutar_escenario(args.openssl, nombre, esc, certs, salida)
+            ok = ejecutar_escenario(args.openssl, nombre, esc, certs, grupos, salida)
             print(f"{'OK ' if ok else 'ERR'} {nombre}")
             if ok:
                 esperados[nombre] = {"servidor": esc["servidor"], "cliente": esc["cliente"],
-                                     "certificado": esc["cert"], "esperado": esc["esperado"]}
+                                     "certificado": esc["cert"], "grupo_dh": esc.get("dh"),
+                                     "esperado": esc["esperado"]}
     (salida / "esperados.json").write_text(json.dumps(esperados, indent=2, ensure_ascii=False), encoding="utf-8")
     return 0
 

@@ -4,18 +4,23 @@ Se agrupan los mensajes de handshake por conexión TCP (tcp.stream):
 - ClientHello: lo que ofrece el cliente (informativo).
 - ServerHello: versión y cipher suite negociadas; en TLS 1.3, el grupo de
   la extensión key_share.
-- ServerKeyExchange (TLS 1.2): curva y algoritmo de firma del servidor.
+- ServerKeyExchange (TLS 1.2): curva y algoritmo de firma del servidor. Con
+  DHE, el primo p, que se compara con los grupos estándar (grupos_dh).
+- Certificate (TLS 1.2): clave pública del servidor y algoritmo de firma del
+  certificado (x509). En TLS 1.3 el certificado va cifrado.
 
 Todo lo que va cifrado (en TLS 1.3, desde EncryptedExtensions) no es
 observable en una captura y no se evalúa.
 """
 from __future__ import annotations
 
+from .. import grupos_dh, x509
 from ..modelo import Conexion
 from ..perfiles import normalizar_valor
 from ..tshark import Paquete, leer_paquetes
 
-FILTRO = "tls.handshake.type == 1 || tls.handshake.type == 2 || tls.handshake.type == 12"
+FILTRO = ("tls.handshake.type == 1 || tls.handshake.type == 2 || tls.handshake.type == 11"
+          " || tls.handshake.type == 12")
 
 CAMPOS = [
     "frame.number",
@@ -32,9 +37,11 @@ CAMPOS = [
     "tls.handshake.sig_hash_alg",
     "tls.handshake.extensions_server_name",
     "tls.handshake.extension.type",
+    "tls.handshake.certificate",
+    "tls.handshake.p",
 ]
 
-CLIENT_HELLO, SERVER_HELLO, SERVER_KEY_EXCHANGE, CERTIFICATE_REQUEST = "1", "2", "12", "13"
+CLIENT_HELLO, SERVER_HELLO, CERTIFICATE, SERVER_KEY_EXCHANGE, CERTIFICATE_REQUEST = "1", "2", "11", "12", "13"
 
 
 def _es_grease(valor: str) -> bool:
@@ -132,6 +139,10 @@ def _analizar_flujo(flujo: str, paquetes: list[Paquete]) -> Conexion:
     con.extensiones_servidor = _valores(server_hello, "tls.handshake.extension.type")
 
     if version == ["0x0304"]:
+        con.notas.append(
+            "En TLS 1.3 el certificado va cifrado: no se puede comprobar el tamaño de la clave del "
+            "servidor. Para que la configuración sea R, la guía exige al menos RSA de 4096 bits o "
+            "curva de 384 bits (apartado 4, condición b).")
         grupo = _valores(server_hello, "tls.handshake.extensions_key_share_group")[:1]
         if grupo:
             con.negociado["grupo"] = grupo
@@ -140,8 +151,35 @@ def _analizar_flujo(flujo: str, paquetes: list[Paquete]) -> Conexion:
             con.notas.append("TLS 1.3 sin key_share en el ServerHello (reanudación solo con PSK).")
     else:
         _analizar_server_key_exchange(con, paquetes, servidor)
+        _analizar_certificado(con, paquetes, servidor)
 
     return con
+
+
+def _analizar_certificado(con: Conexion, paquetes: list[Paquete], servidor: str) -> None:
+    """TLS 1.2 y anteriores: el certificado del servidor viaja en claro."""
+    mensaje = next(
+        (p for p in paquetes
+         if CERTIFICATE in p.get("tls.handshake.type", []) and _extremo(p, True) == servidor
+         and p.get("tls.handshake.certificate")),
+        None,
+    )
+    if mensaje is None:
+        con.negociado["clave_certificado"] = []
+        con.negociado["firma_certificado"] = []
+        con.notas.append("Sin certificado del servidor en la captura (sesión reanudada): "
+                         "su clave y su firma no aplican.")
+        return
+    # El primero de la cadena es el del propio servidor
+    try:
+        datos = x509.leer(bytes.fromhex(_primero(mensaje, "tls.handshake.certificate").replace(":", "")))
+    except ValueError as exc:  # ErrorCertificado o hexadecimal no válido
+        con.notas.append(f"No se ha podido interpretar el certificado del servidor: {exc}.")
+        return
+    con.negociado["clave_certificado"] = [datos.clave]
+    con.negociado["firma_certificado"] = [datos.firma]
+    if datos.bits is not None:
+        con.atributos["bits_clave_certificado"] = datos.bits
 
 
 def _analizar_server_key_exchange(con: Conexion, paquetes: list[Paquete], servidor: str) -> None:
@@ -161,8 +199,21 @@ def _analizar_server_key_exchange(con: Conexion, paquetes: list[Paquete], servid
         return
 
     curva = _valores(ske, "tls.handshake.server_named_curve")[:1]
+    primo = _primero(ske, "tls.handshake.p")
     if curva:
         con.negociado["grupo"] = curva
+    elif primo:
+        try:
+            p = int(primo.replace(":", ""), 16)
+        except ValueError:
+            p = 0
+        if p:
+            valor, nombre = grupos_dh.identificar(p)
+            con.negociado["grupo"] = [valor]
+            con.atributos["bits_grupo"] = p.bit_length()
+            con.notas.append(f"DHE: el servidor envía el primo de {nombre}.")
+        else:
+            con.notas.append("No se ha podido leer el primo DHE del ServerKeyExchange.")
     else:
         con.notas.append(
             "ServerKeyExchange con DHE de parámetros explícitos: el grupo no se puede "

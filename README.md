@@ -60,9 +60,11 @@ python -m auditor807 --pcap captura.pcap --protocolo tls|ssh [--nivel BASICA|MED
 | NA o no está en el perfil | No conforme | No conforme | No conforme |
 
 - El veredicto depende de lo **negociado**: ServerHello y, en TLS 1.2, ServerKeyExchange.
+- En TLS 1.2 también se evalúa el certificado del servidor, que viaja en claro: tipo y tamaño de la clave (RSA o DSA de al menos 3072 bits, curvas de la Tabla 3-4) y algoritmo de firma (SHA-1 y MD5 no autorizadas). En TLS 1.3 va cifrado y el informe lo indica.
+- Con DHE en TLS 1.2 el servidor envía el primo, no el nombre del grupo. La herramienta lo compara con los grupos estándar (ffdhe de la RFC 7919 y MODP de la RFC 3526), que calcula con la fórmula de cada RFC, y solo acepta los de la Tabla 4-3.
 - Lo que ofrece el cliente y no está autorizado se recoge solo como información.
 - En SSH, el algoritmo negociado de cada categoría es el primero de la lista del cliente que también ofrece el servidor (RFC 4253, apartado 7.1). Con cifrado AEAD (GCM) el MAC no se evalúa.
-- Condiciones adicionales que admite el perfil: `requiere-extension` (TLS: CBC con encrypt_then_mac), `modulo-minimo` (SSH: group-exchange de al menos 3072 bits) y `requiere-categoria` (SSH: AES-CTR solo con un MAC de categoría R).
+- Condiciones adicionales que admite el perfil: `requiere-extension` (TLS: CBC con encrypt_then_mac), `modulo-minimo` (SSH: group-exchange de al menos 3072 bits; TLS: clave RSA o DSA del certificado) y `requiere-categoria` (SSH: AES-CTR solo con un MAC de categoría R).
 - `--fecha` permite simular, por ejemplo, cómo quedaría un sistema ALTA a partir de 2028.
 
 ## Estructura
@@ -76,6 +78,8 @@ auditor807/        código
   extractores/     un extractor por protocolo -> objetos Conexion
   perfiles.py      carga y validación segura del perfil XML
   evaluador.py     reglas de cumplimiento
+  x509.py          lectura mínima del certificado (DER) del servidor
+  grupos_dh.py     reconocimiento de los grupos DH estándar por su primo
   informe.py       informe .txt
 Auditor807.pyw     lanzador de la interfaz (doble clic, Windows)
 Auditor807.app     lanzador de la interfaz (doble clic, macOS)

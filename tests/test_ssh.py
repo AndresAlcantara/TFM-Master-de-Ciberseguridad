@@ -96,7 +96,7 @@ class PruebaExtractorSSH(unittest.TestCase):
 
     def test_modulo_gex(self):
         [c] = conexiones_desde_paquetes(flujo(kex="diffie-hellman-group-exchange-sha256", gex_p=modulo(3072)))
-        self.assertEqual(c.atributos["modulo_dh_bits"], 3072)
+        self.assertEqual(c.atributos["bits_kex"], 3072)
 
     def test_sin_algoritmo_comun(self):
         [c] = conexiones_desde_paquetes(flujo(kex="diffie-hellman-group1-sha1"))

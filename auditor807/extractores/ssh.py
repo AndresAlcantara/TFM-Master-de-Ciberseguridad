@@ -164,7 +164,7 @@ def _analizar_flujo(flujo: str, paquetes: list[Paquete]) -> Conexion:
     p_gex = next((p for p in paquetes if p.get("ssh.dh_gex.p")), None)
     if p_gex is not None:
         try:
-            con.atributos["modulo_dh_bits"] = int(_primero(p_gex, "ssh.dh_gex.p").replace(":", ""), 16).bit_length()
+            con.atributos["bits_kex"] = int(_primero(p_gex, "ssh.dh_gex.p").replace(":", ""), 16).bit_length()
         except ValueError:
             con.notas.append("No se ha podido leer el módulo del grupo Diffie-Hellman.")
     return con

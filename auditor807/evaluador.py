@@ -20,8 +20,8 @@ _UN_DIA = timedelta(days=1)
 
 
 def _describir(valor: str, mec: Mecanismo | None) -> str:
-    if mec is None or mec.nombre == valor:
-        return valor
+    if mec is None or mec.nombre.lower() == valor.lower():
+        return mec.nombre if mec else valor
     return f"{mec.nombre} ({valor})"
 
 
@@ -43,13 +43,14 @@ def _condiciones(mec: Mecanismo, param: Parametro, obtenido: str, conexion: Cone
                         f"el servidor no ha negociado la extensión {mec.requiere_extension} que exige la guía")
 
     if mec.modulo_minimo is not None:
-        bits = conexion.atributos.get("modulo_dh_bits")
+        # Tamaño observado del módulo: grupo DH, clave RSA del certificado, etc.
+        bits = conexion.atributos.get(f"bits_{param.id}")
         esperado = f"{mec.nombre} con módulo de al menos {mec.modulo_minimo} bits"
         if bits is None:
             return Hallazgo(param.nombre, obtenido, esperado, Veredicto.INDETERMINADO,
-                            "no se ha observado el grupo Diffie-Hellman en la captura")
+                            "no se ha podido medir el tamaño del módulo en la captura")
         if bits < mec.modulo_minimo:
-            return Hallazgo(param.nombre, f"{obtenido} con módulo de {bits} bits", esperado,
+            return Hallazgo(param.nombre, obtenido, esperado,
                             Veredicto.NO_CONFORME, f"módulo de {bits} bits, inferior al mínimo")
 
     if mec.requiere_categoria:
@@ -75,6 +76,10 @@ def evaluar_valor(param: Parametro, valor: str, conexion: Conexion, perfil: Perf
         motivo = "no figura entre los autorizados" if mec is None else "no autorizado por la guía"
         return Hallazgo(param.nombre, obtenido, _esperado(param, nivel, False),
                         Veredicto.NO_CONFORME, motivo)
+
+    bits = conexion.atributos.get(f"bits_{param.id}")
+    if mec.modulo_minimo is not None and bits is not None:
+        obtenido = f"{obtenido} con módulo de {bits} bits"
 
     fallo = _condiciones(mec, param, obtenido, conexion, aplicables or {param.id: param})
     if fallo is not None:

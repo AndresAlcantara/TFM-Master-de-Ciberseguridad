@@ -52,7 +52,7 @@ class Conexion:
     negociado: dict[str, list[str]] = field(default_factory=dict)
     ofrecido: dict[str, list[str]] = field(default_factory=dict)
     extensiones_servidor: list[str] = field(default_factory=list)
-    # Datos numéricos observados, p. ej. {"modulo_dh_bits": 3072}
+    # Tamaños observados, "bits_<parámetro>": p. ej. {"bits_kex": 3072} (módulo DH en SSH)
     atributos: dict[str, int] = field(default_factory=dict)
     completa: bool = True
     notas: list[str] = field(default_factory=list)
